@@ -17,8 +17,7 @@ comparators for ranking suspicious reviews under fixed inspection budgets on thr
 | `analysis/data/` | Per-seed ranking, budget, policy, and fusion metrics plus cohort manifests, collected from every `<dataset>/<split>/seed<k>/` directory by `analysis/scripts/collect_metrics.py`. |
 | `analysis/per_seed/` | Per-seed `ranking_metrics.csv`, `budget_metrics.csv`, `condition_metrics.csv`, `fusion_selection.csv`, `policy_selection.csv`, `queue_overlap.csv`, `queue_turnover.csv` (S0, seeds 42–46) and `selection.json` (all splits). |
 | `analysis/scripts/make_tables.py` | Generates all manuscript tables (`analysis/tables/*.tex`, written at run time), figure data (`analysis/figdata/*.dat`), and `analysis/numbers.json`. |
-| `analysis/compute_revision_numbers.py` | Computes the numbers added in the revision (LightGBM-metadata B3 rows of the budget table and figure, B2 diagnostics, fusion-weight and policy counts) into `analysis/revision_numbers.json`; asserts that every pre-existing figure value reproduces at five decimals. |
-| `analysis/figdata_revision/` | Figure data used in the revised manuscript: `analysis/figdata/` plus the B3 column from `revision_numbers.json` (`B3_mean_precision_all`). |
+| `analysis/compute_revision_numbers.py` | Computes the numbers added in the revision (B3 budget means cross-checked against the table and figure, B2 diagnostics, fusion-weight and policy counts) into `analysis/revision_numbers.json`; asserts that every pre-existing figure value reproduces at five decimals. |
 
 ## Code revisions
 
@@ -110,11 +109,12 @@ ecr report                                  # writes report/*.csv (as in report_
 
 ```bash
 cd analysis
-python3 scripts/make_tables.py          # -> tables/*.tex, figdata/*.dat, numbers.json
+python3 scripts/make_tables.py          # -> tables/*.tex (incl. eight-model tab_budget.tex), figdata/*.dat, numbers.json
 python3 compute_revision_numbers.py     # -> revision_numbers.json (asserts reproduction of existing values)
 ```
 
 Both scripts regenerate the shipped `figdata/*.dat`, `numbers.json`, and `revision_numbers.json` byte for byte.
+The revision command regenerates the eight-model budget table, including B3, and its three precision-curve inputs from the shipped per-seed aggregates.
 To rebuild `analysis/data/` from a complete run root:
 `ECR_RUN_ROOT=<run_root> python3 scripts/collect_metrics.py data`.
 

@@ -91,7 +91,7 @@ open(os.path.join(HERE, "tables", "tab_ranking.tex"), "w").write("\n".join(rows)
 # ---------------- budgets: mean TP / precision ----------------
 bm = [r for r in rd(os.path.join(DAT, "budget_metrics_all.csv")) if r["split_id"] == "S0"]
 bidx = {(r["dataset_id"], r["run_or_policy"], r["budget"]): r for r in bm}
-BUD_MODELS = ["B1", "B2", "B4b", "B5", "B6", "G1", "G2"]
+BUD_MODELS = ["B1", "B2", "B3", "B4b", "B5", "B6", "G1", "G2"]
 rows = []
 for d in DS:
     first = True
