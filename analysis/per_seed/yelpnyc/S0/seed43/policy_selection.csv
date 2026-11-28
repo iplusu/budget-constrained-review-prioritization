@@ -1,0 +1,41 @@
+pool_id,objective,budget,selected_family,selected_model,alpha,val_value,val_AP,candidates,tie_rule,dataset_id,split_id,seed
+best_standalone,AP,,B6,B6,,0.36706760899253404,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,AP,,B6,B6,,0.36706760899253404,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,AP,,G1,G1,,0.314462818848945,0.314462818848945,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,AP,,B6,B6,,0.36706760899253404,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.001,B3,B3,,0.9814814814814815,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.001,B3,B3,,0.9814814814814815,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.001,F_G_active,B2+G1,0.3,0.6111111111111112,0.28205907161276866,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.001,B3,B3,,0.9814814814814815,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.001,B3,B3,,0.9814814814814815,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.005,B3,B3,,0.7037037037037037,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.005,B3,B3,,0.7037037037037037,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.005,G1,G1,,0.5222222222222223,0.314462818848945,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.005,B3,B3,,0.7037037037037037,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.005,B3,B3,,0.7037037037037037,0.34900868932043716,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.01,B6,B6,,0.62708719851577,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.01,B6,B6,,0.62708719851577,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.01,G1,G1,,0.48237476808905383,0.314462818848945,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.01,B6,B6,,0.62708719851577,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.01,B6,B6,,0.62708719851577,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.02,B6,B6,,0.564935064935065,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.02,B6,B6,,0.564935064935065,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.02,G1,G1,,0.461038961038961,0.314462818848945,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.02,B6,B6,,0.564935064935065,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.02,B6,B6,,0.564935064935065,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.05,B6,B6,,0.4641663572224285,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.05,B6,B6,,0.4641663572224285,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.05,G1,G1,,0.41217972521351653,0.314462818848945,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.05,B6,B6,,0.4641663572224285,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.05,B6,B6,,0.4641663572224285,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.10,B6,B6,,0.3845154103230598,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.10,B6,B6,,0.3845154103230598,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.10,G1,G1,,0.3499814333457111,0.314462818848945,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.10,B6,B6,,0.3845154103230598,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.10,B6,B6,,0.3845154103230598,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_standalone,precision,0.20,B6,B6,,0.301986632008912,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpnyc,S0,43
+best_nongraph_standalone,precision,0.20,B6,B6,,0.301986632008912,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpnyc,S0,43
+graph_policy,precision,0.20,F_G_active,B2+G1,0.05,0.28861864092090606,0.3104895370123611,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpnyc,S0,43
+nongraph_policy,precision,0.20,F_N,B2+B6,0.1,0.3032862978091348,0.34114990643062426,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+budget_specific_policy,precision,0.20,F_N,B2+B6,0.1,0.3032862978091348,0.34114990643062426,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43
+fixed_policy,mean_lift_fixed,"0.005,0.01,0.02,0.05",B6,B6,,5.671590652160492,0.36706760899253404,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpnyc,S0,43

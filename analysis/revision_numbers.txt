@@ -1,0 +1,294 @@
+{
+ "b2_collapse_summary": {
+  "n_collapsed": 8,
+  "n_total": 15,
+  "max_gain_collapsed": 0.004123484507811794,
+  "min_gain_normal": 0.04245444396109729,
+  "per_dataset": {
+   "yelpnyc": 1,
+   "yelpchi_restaurant": 3,
+   "yelpchi_hotel": 4
+  }
+ },
+ "B3_mean_TP_headline": {
+  "yelpnyc|0.001": 50.8,
+  "yelpnyc|0.005": 199.6,
+  "yelpnyc|0.01": 352.8,
+  "yelpnyc|0.02": 602.0,
+  "yelpchi_restaurant|0.001": 82.2,
+  "yelpchi_restaurant|0.005": 301.6,
+  "yelpchi_restaurant|0.01": 510.6,
+  "yelpchi_restaurant|0.02": 778.0,
+  "yelpchi_hotel|0.001": 57.4,
+  "yelpchi_hotel|0.005": 100.2,
+  "yelpchi_hotel|0.01": 111.2,
+  "yelpchi_hotel|0.02": 116.0
+ },
+ "B3_mean_precision_all": {
+  "yelpnyc|0.001": 0.94074,
+  "yelpnyc|0.005": 0.73926,
+  "yelpnyc|0.01": 0.65455,
+  "yelpnyc|0.02": 0.55844,
+  "yelpnyc|0.05": 0.44738,
+  "yelpnyc|0.1": 0.3694,
+  "yelpnyc|0.2": 0.29605,
+  "yelpchi_restaurant|0.001": 0.69076,
+  "yelpchi_restaurant|0.005": 0.50946,
+  "yelpchi_restaurant|0.01": 0.43161,
+  "yelpchi_restaurant|0.02": 0.32883,
+  "yelpchi_restaurant|0.05": 0.19614,
+  "yelpchi_restaurant|0.1": 0.10534,
+  "yelpchi_restaurant|0.2": 0.05267,
+  "yelpchi_hotel|0.001": 0.55192,
+  "yelpchi_hotel|0.005": 0.19381,
+  "yelpchi_hotel|0.01": 0.10765,
+  "yelpchi_hotel|0.02": 0.05615,
+  "yelpchi_hotel|0.05": 0.02274,
+  "yelpchi_hotel|0.1": 0.01139,
+  "yelpchi_hotel|0.2": 0.00571
+ },
+ "budget_table_means": {
+  "yelpnyc|0.001": {
+   "B1": 30.0,
+   "B2": 20.4,
+   "B3": 50.8,
+   "B4b": 40.8,
+   "B5": 39.2,
+   "B6": 50.2,
+   "G1": 30.6,
+   "G2": 28.2
+  },
+  "yelpnyc|0.005": {
+   "B1": 122.0,
+   "B2": 88.8,
+   "B3": 199.6,
+   "B4b": 175.4,
+   "B5": 159.2,
+   "B6": 200.4,
+   "G1": 139.6,
+   "G2": 137.8
+  },
+  "yelpnyc|0.01": {
+   "B1": 225.0,
+   "B2": 170.2,
+   "B3": 352.8,
+   "B4b": 326.4,
+   "B5": 291.8,
+   "B6": 359.2,
+   "G1": 271.2,
+   "G2": 258.8
+  },
+  "yelpnyc|0.02": {
+   "B1": 421.0,
+   "B2": 325.6,
+   "B3": 602.0,
+   "B4b": 585.4,
+   "B5": 527.0,
+   "B6": 630.0,
+   "G1": 498.6,
+   "G2": 489.2
+  },
+  "yelpchi_restaurant|0.001": {
+   "B1": 66.0,
+   "B2": 34.8,
+   "B3": 82.2,
+   "B4b": 90.4,
+   "B5": 77.6,
+   "B6": 102.6,
+   "G1": 56.2,
+   "G2": 63.4
+  },
+  "yelpchi_restaurant|0.005": {
+   "B1": 183.0,
+   "B2": 117.2,
+   "B3": 301.6,
+   "B4b": 340.2,
+   "B5": 278.0,
+   "B6": 384.6,
+   "G1": 215.8,
+   "G2": 228.4
+  },
+  "yelpchi_restaurant|0.01": {
+   "B1": 273.0,
+   "B2": 155.2,
+   "B3": 510.6,
+   "B4b": 527.8,
+   "B5": 436.4,
+   "B6": 609.4,
+   "G1": 338.2,
+   "G2": 362.0
+  },
+  "yelpchi_restaurant|0.02": {
+   "B1": 415.0,
+   "B2": 203.6,
+   "B3": 778.0,
+   "B4b": 805.8,
+   "B5": 684.0,
+   "B6": 887.4,
+   "G1": 525.8,
+   "G2": 554.6
+  },
+  "yelpchi_hotel|0.001": {
+   "B1": 20.0,
+   "B2": 2.0,
+   "B3": 57.4,
+   "B4b": 57.2,
+   "B5": 45.8,
+   "B6": 62.6,
+   "G1": 50.8,
+   "G2": 41.8
+  },
+  "yelpchi_hotel|0.005": {
+   "B1": 53.0,
+   "B2": 6.6,
+   "B3": 100.2,
+   "B4b": 105.6,
+   "B5": 83.8,
+   "B6": 113.4,
+   "G1": 104.8,
+   "G2": 77.4
+  },
+  "yelpchi_hotel|0.01": {
+   "B1": 73.0,
+   "B2": 11.2,
+   "B3": 111.2,
+   "B4b": 114.2,
+   "B5": 100.6,
+   "B6": 116.2,
+   "G1": 116.2,
+   "G2": 97.2
+  },
+  "yelpchi_hotel|0.02": {
+   "B1": 89.0,
+   "B2": 17.6,
+   "B3": 116.0,
+   "B4b": 116.0,
+   "B5": 108.6,
+   "B6": 117.8,
+   "G1": 117.6,
+   "G2": 108.2
+  }
+ },
+ "fusion_alpha": {
+  "F_G": {
+   "alpha=0": 234,
+   "interior": 30,
+   "n": 264
+  },
+  "F_N": {
+   "alpha=0": 251,
+   "interior": 13,
+   "n": 264
+  }
+ },
+ "policy_switch": {
+  "n": 63,
+  "exact_zero": 45,
+  "exact_zero_different_selection": [
+   {
+    "dataset": "yelpchi_hotel",
+    "split": "S0",
+    "budget": "0.10",
+    "seeds": {
+     "44": [
+      [
+       "B3.main.CFULL.deterministic.RC-LOO.full.s44"
+      ],
+      [
+       "B6.main.CFULL.deterministic.RC-LOO.full.s44"
+      ]
+     ]
+    },
+    "TP_each": {
+     "44": 118
+    }
+   },
+   {
+    "dataset": "yelpchi_hotel",
+    "split": "S0",
+    "budget": "0.20",
+    "seeds": {
+     "44": [
+      [
+       "B3.main.CFULL.deterministic.RC-LOO.full.s44"
+      ],
+      [
+       "B6.main.CFULL.deterministic.RC-LOO.full.s44"
+      ]
+     ]
+    },
+    "TP_each": {
+     "44": 118
+    }
+   }
+  ]
+ },
+ "FUSION_STANDALONE_equal_GPP": "45/72",
+ "FUSION_CONTROL_equal_GPP": "46/72",
+ "graph_value_rows": {
+  "GRAPH_G1_B5": 72,
+  "GRAPH_G2_B5": 72,
+  "GRAPH_G1_B6": 72,
+  "GRAPH_G2_B6": 72,
+  "GRAPH_POLICY_PREMIUM": 72,
+  "CTX_FULL_NONE": 288,
+  "total": 648
+ },
+ "G2_S0_code_commit": {
+  "yelpchi_hotel": {
+   "5921a1b4": 5
+  },
+  "yelpchi_restaurant": {
+   "9e88d4b6": 5
+  },
+  "yelpnyc": {
+   "5921a1b4": 4,
+   "9e88d4b6": 1
+  }
+ },
+ "cost_records": {
+  "n_runs": 741,
+  "runtime_s_present": 741,
+  "peak_mem_present": 375,
+  "hardware": {
+   "gpu-host-2": 741
+  },
+  "numeric_precision": {
+   "fp16 autocast on GPU": 552,
+   "CPU learner default": 189
+  },
+  "timing_boundary": {
+   "_fit: feature build + candidate fit + score export; not separated": 741
+  }
+ }
+}
+b2_collapse:
+  yelpnyc/s42              valAP=0.19025 prev=0.10272 gain=0.0975 collapsed=False
+  yelpnyc/s43              valAP=0.14081 prev=0.10272 gain=0.0425 collapsed=False
+  yelpnyc/s44              valAP=0.18640 prev=0.10272 gain=0.0933 collapsed=False
+  yelpnyc/s45              valAP=0.10384 prev=0.10272 gain=0.0013 collapsed=True
+  yelpnyc/s46              valAP=0.23692 prev=0.10272 gain=0.1496 collapsed=False
+  yelpchi_restaurant/s42   valAP=0.01187 prev=0.01053 gain=0.0014 collapsed=True
+  yelpchi_restaurant/s43   valAP=0.23976 prev=0.01053 gain=0.2317 collapsed=False
+  yelpchi_restaurant/s44   valAP=0.01461 prev=0.01053 gain=0.0041 collapsed=True
+  yelpchi_restaurant/s45   valAP=0.01053 prev=0.01053 gain=0.0000 collapsed=True
+  yelpchi_restaurant/s46   valAP=0.19807 prev=0.01053 gain=0.1895 collapsed=False
+  yelpchi_hotel/s42        valAP=0.00126 prev=0.00112 gain=0.0001 collapsed=True
+  yelpchi_hotel/s43        valAP=0.00112 prev=0.00112 gain=0.0000 collapsed=True
+  yelpchi_hotel/s44        valAP=0.00118 prev=0.00112 gain=0.0001 collapsed=True
+  yelpchi_hotel/s45        valAP=0.00112 prev=0.00112 gain=-0.0000 collapsed=True
+  yelpchi_hotel/s46        valAP=0.04896 prev=0.00112 gain=0.0479 collapsed=False
+seed-group contrasts (test AP):
+  yelpnyc|G1-B6                            {'all': 'n=5 mean=-0.0653', 'collapsed': 'n=1 mean=-0.0325', 'normal': 'n=4 mean=-0.0735'}
+  yelpnyc|G2-B6                            {'all': 'n=5 mean=-0.0781', 'collapsed': 'n=1 mean=-0.1041', 'normal': 'n=4 mean=-0.0716'}
+  yelpnyc|INFO_P (B5-B4a)                  {'all': 'n=5 mean=-0.0020', 'collapsed': 'n=1 mean=-0.0223', 'normal': 'n=4 mean=+0.0030'}
+  yelpnyc|INFO_P_TREE (B6-B4b)             {'all': 'n=5 mean=+0.0334', 'collapsed': 'n=1 mean=+0.0365', 'normal': 'n=4 mean=+0.0327'}
+  yelpchi_restaurant|G1-B6                 {'all': 'n=5 mean=-0.2771', 'collapsed': 'n=3 mean=-0.3085', 'normal': 'n=2 mean=-0.2299'}
+  yelpchi_restaurant|G2-B6                 {'all': 'n=5 mean=-0.2511', 'collapsed': 'n=3 mean=-0.2957', 'normal': 'n=2 mean=-0.1844'}
+  yelpchi_restaurant|INFO_P (B5-B4a)       {'all': 'n=5 mean=-0.0162', 'collapsed': 'n=3 mean=-0.0490', 'normal': 'n=2 mean=+0.0329'}
+  yelpchi_restaurant|INFO_P_TREE (B6-B4b)  {'all': 'n=5 mean=+0.0805', 'collapsed': 'n=3 mean=+0.1022', 'normal': 'n=2 mean=+0.0479'}
+  yelpchi_hotel|G1-B6                      {'all': 'n=5 mean=-0.1267', 'collapsed': 'n=4 mean=-0.1301', 'normal': 'n=1 mean=-0.1131'}
+  yelpchi_hotel|G2-B6                      {'all': 'n=5 mean=-0.2556', 'collapsed': 'n=4 mean=-0.2662', 'normal': 'n=1 mean=-0.2131'}
+  yelpchi_hotel|INFO_P (B5-B4a)            {'all': 'n=5 mean=+0.0372', 'collapsed': 'n=4 mean=+0.0247', 'normal': 'n=1 mean=+0.0874'}
+  yelpchi_hotel|INFO_P_TREE (B6-B4b)       {'all': 'n=5 mean=+0.0908', 'collapsed': 'n=4 mean=+0.0925', 'normal': 'n=1 mean=+0.0840'}
+ALL ASSERTS PASSED

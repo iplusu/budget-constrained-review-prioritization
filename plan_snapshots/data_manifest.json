@@ -1,0 +1,61 @@
+{
+ "protocol_version": "v1.3",
+ "files": [
+  {
+   "dataset_id": "yelpnyc",
+   "source_file": "outputs/m1_6_nyc_remap/yelpnyc_canonical.csv.gz",
+   "registered_sha256": "06f20abe1601c76f119f8a95f1002af1cbfa06e45d6feb9b1dde758cc6921e6f",
+   "registered_rows": 359052,
+   "exists": false,
+   "acquisition_date": "unknown",
+   "schema": [
+    "review_id",
+    "user_id",
+    "product_id",
+    "rating",
+    "timestamp",
+    "text",
+    "label",
+    "real_user"
+   ]
+  },
+  {
+   "dataset_id": "yelpchi_restaurant",
+   "source_file": "raw/yelpchi_restaurant_reviews.csv",
+   "registered_sha256": "02d9ca693d31c6a3475b0523003207d1733c728f67a192f747596758ff80f61e",
+   "registered_rows": 788469,
+   "exists": true,
+   "acquisition_date": "unknown",
+   "schema": [
+    "review_id",
+    "user_id",
+    "product_id",
+    "rating",
+    "timestamp",
+    "text",
+    "label"
+   ],
+   "bytes": 688324466,
+   "sha256": "02d9ca693d31c6a3475b0523003207d1733c728f67a192f747596758ff80f61e",
+   "sha256_match": true
+  },
+  {
+   "dataset_id": "yelpchi_hotel",
+   "source_file": "raw/yelpchi_hotel_reviews.csv",
+   "registered_sha256": "14b752f758fbbfd47f3a3fa6e4dcfddfd3d2b8c8ff7e163a3891eeb250928600",
+   "registered_rows": 688328,
+   "exists": false,
+   "acquisition_date": "unknown",
+   "schema": [
+    "review_id",
+    "user_id",
+    "product_id",
+    "rating",
+    "timestamp",
+    "text",
+    "label"
+   ]
+  }
+ ],
+ "provenance": "phase1/data_manifest.csv; NYC canonical = decision RESOLVE_6 (remap Option A)"
+}

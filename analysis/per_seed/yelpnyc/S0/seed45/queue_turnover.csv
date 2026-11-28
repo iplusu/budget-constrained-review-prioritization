@@ -1,0 +1,15 @@
+dataset_id,split_id,seed,first,comparator,budget,k,entering,leaving,entering_pos,leaving_pos,delta_TP
+yelpnyc,S0,45,F_G@precision0.001,best_standalone@precision0.001,0.001,54,49,49,23,47,-24
+yelpnyc,S0,45,F_N@precision0.001,best_standalone@precision0.001,0.001,54,0,0,0,0,0
+yelpnyc,S0,45,F_G@precision0.005,best_standalone@precision0.005,0.005,270,160,160,80,128,-48
+yelpnyc,S0,45,F_N@precision0.005,best_standalone@precision0.005,0.005,270,112,112,73,82,-9
+yelpnyc,S0,45,F_G@precision0.01,best_standalone@precision0.01,0.01,539,256,256,113,159,-46
+yelpnyc,S0,45,F_N@precision0.01,best_standalone@precision0.01,0.01,539,175,175,95,106,-11
+yelpnyc,S0,45,F_G@precision0.02,best_standalone@precision0.02,0.02,1078,485,485,204,245,-41
+yelpnyc,S0,45,F_N@precision0.02,best_standalone@precision0.02,0.02,1078,0,0,0,0,0
+yelpnyc,S0,45,F_G@precision0.05,best_standalone@precision0.05,0.05,2693,1070,1070,350,397,-47
+yelpnyc,S0,45,F_N@precision0.05,best_standalone@precision0.05,0.05,2693,817,817,320,279,41
+yelpnyc,S0,45,F_G@precision0.10,best_standalone@precision0.10,0.10,5386,1635,1635,416,540,-124
+yelpnyc,S0,45,F_N@precision0.10,best_standalone@precision0.10,0.10,5386,0,0,0,0,0
+yelpnyc,S0,45,F_G@precision0.20,best_standalone@precision0.20,0.20,10772,2280,2280,413,493,-80
+yelpnyc,S0,45,F_N@precision0.20,best_standalone@precision0.20,0.20,10772,0,0,0,0,0

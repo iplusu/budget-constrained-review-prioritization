@@ -1,0 +1,41 @@
+pool_id,objective,budget,selected_family,selected_model,alpha,val_value,val_AP,candidates,tie_rule,dataset_id,split_id,seed
+best_standalone,AP,,B3,B3,,0.6198271531726735,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,AP,,B3,B3,,0.6198271531726735,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,AP,,G1,G1,,0.5272785686794077,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,AP,,B3,B3,,0.6198271531726735,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.001,B6,B6,,0.6730769230769231,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.001,B6,B6,,0.6730769230769231,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.001,G1,G1,,0.5576923076923077,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.001,B6,B6,,0.6730769230769231,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.001,B6,B6,,0.6730769230769231,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.005,B6,B6,,0.2127659574468085,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.005,B6,B6,,0.2127659574468085,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.005,G1,G1,,0.20502901353965183,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.005,B6,B6,,0.2127659574468085,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.005,B6,B6,,0.2127659574468085,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.01,B3,B3,,0.11035818005808325,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.01,B3,B3,,0.11035818005808325,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.01,G1,G1,,0.11035818005808325,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.01,B3,B3,,0.11035818005808325,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.01,B3,B3,,0.11035818005808325,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.02,B3,B3,,0.056174334140435836,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.02,B3,B3,,0.056174334140435836,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.02,G1,G1,,0.056174334140435836,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.02,B3,B3,,0.056174334140435836,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.02,B3,B3,,0.056174334140435836,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.05,B3,B3,,0.022467557621537865,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.05,B3,B3,,0.022467557621537865,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.05,G1,G1,,0.022467557621537865,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.05,B3,B3,,0.022467557621537865,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.05,B3,B3,,0.022467557621537865,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.10,B3,B3,,0.011234866828087168,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.10,B3,B3,,0.011234866828087168,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.10,G1,G1,,0.011234866828087168,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.10,B3,B3,,0.011234866828087168,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.10,B3,B3,,0.011234866828087168,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_standalone,precision,0.20,B3,B3,,0.005617433414043584,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+best_nongraph_standalone,precision,0.20,B3,B3,,0.005617433414043584,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+graph_policy,precision,0.20,G1,G1,,0.005617433414043584,0.5272785686794077,"['G1', 'G2', 'F_G_active']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+nongraph_policy,precision,0.20,B3,B3,,0.005617433414043584,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+budget_specific_policy,precision,0.20,B3,B3,,0.005617433414043584,0.6198271531726735,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44
+fixed_policy,mean_lift_fixed,"0.005,0.01,0.02,0.05",B6,B6,,89.39986851238216,0.6144479129089602,"['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'G1', 'G2', 'F_G', 'F_N']",objective>val_AP>registered_order,yelpchi_hotel,S0,44

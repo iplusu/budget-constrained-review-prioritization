@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecr"
+version = "1.1.0"
+description = "ECR Review-Prioritization Protocol v1.1 pipeline"
+requires-python = ">=3.11"
+dependencies = ["numpy==1.26.4", "pandas==2.2.3", "scipy", "scikit-learn", "lightgbm>=4.5.0"]
+
+[project.optional-dependencies]
+gpu = ["torch==2.7.0", "torch_geometric==2.6.1", "transformers==4.46.3", "sentencepiece"]
+io = ["pyarrow"]
+test = ["pytest"]
+
+[project.scripts]
+ecr = "ecr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

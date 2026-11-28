@@ -1,0 +1,38 @@
+{
+ "protocol_version": "v1.3",
+ "confirmation_date": "2026-10-02 (CONFIRM_4)",
+ "freeze_timestamp": "2026-10-23T17:54:27+00:00",
+ "levels": {
+  "C0": 0.0,
+  "CP": 0.25,
+  "CFULL": 1.0
+ },
+ "mask_seeds": [
+  260101,
+  260102,
+  260103
+ ],
+ "incidence_unit": "one review-author or review-business association; forward+reverse edges together",
+ "hash_encoding": "sha256 UTF-8 of dataset|split|mask_seed|pathway|review_id|entity_id; top 53 bits/2^53; retained iff value < p; pathways ['author_review', 'review_business']",
+ "feature_gating": "A and P recomputed from retained incidences, gated by the focal review's own incidence",
+ "frozen_fitting_rule": "full-context hyperparameters and tensor spec frozen; weights and condition preprocessing refit; checkpoint by that level's validation AP; T fixed",
+ "model_subset": [
+  "B5",
+  "B6",
+  "G1",
+  "G2"
+ ],
+ "contrasts": [
+  "CTX_FULL_NONE",
+  "CTX_PARTIAL_NONE",
+  "CTX_FULL_PARTIAL"
+ ],
+ "endpoint_reuse": "CFULL reuses main RC-LOO runs on exact dependency hashes; C0/CFULL mask_id=deterministic",
+ "support_checks": [
+  "cohort/label-mask equality across levels",
+  "CFULL equals main inputs",
+  "C0 zero incidences, zero access, neutral P",
+  "CP label-blind, reproducible, paired",
+  "hidden-context perturbation leaves focal inputs unchanged"
+ ]
+}

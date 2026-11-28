@@ -1,0 +1,15 @@
+dataset_id,split_id,seed,component_a,component_b,budget,overlap,unique_a,unique_b,pos_overlap,pos_unique_a,pos_unique_b,fusion
+yelpnyc,S0,46,B2,G2,0.001,6,48,48,3,27,28,F_G
+yelpnyc,S0,46,B2,B6,0.001,2,52,52,1,29,51,F_N
+yelpnyc,S0,46,B2,G2,0.005,97,173,173,53,71,107,F_G
+yelpnyc,S0,46,B2,B6,0.005,89,181,181,58,66,147,F_N
+yelpnyc,S0,46,B2,G2,0.01,312,227,227,162,65,144,F_G
+yelpnyc,S0,46,B2,B6,0.01,228,311,311,131,96,228,F_N
+yelpnyc,S0,46,B2,G2,0.02,548,530,530,266,163,279,F_G
+yelpnyc,S0,46,B2,B6,0.02,436,642,642,247,182,410,F_N
+yelpnyc,S0,46,B2,G2,0.05,1397,1296,1296,636,276,570,F_G
+yelpnyc,S0,46,B2,B6,0.05,1287,1406,1406,638,274,694,F_N
+yelpnyc,S0,46,B2,G2,0.10,3428,1958,1958,1300,259,709,F_G
+yelpnyc,S0,46,B2,B6,0.10,2776,2610,2610,1190,369,1019,F_N
+yelpnyc,S0,46,B2,G2,0.20,7025,3747,3747,2248,318,967,F_G
+yelpnyc,S0,46,B2,B6,0.20,6137,4635,4635,2154,412,1258,F_N

@@ -1,0 +1,15 @@
+dataset_id,split_id,seed,first,comparator,budget,k,entering,leaving,entering_pos,leaving_pos,delta_TP
+yelpchi_restaurant,S0,43,F_G@precision0.001,best_standalone@precision0.001,0.001,119,56,56,37,56,-19
+yelpchi_restaurant,S0,43,F_N@precision0.001,best_standalone@precision0.001,0.001,119,19,19,18,19,-1
+yelpchi_restaurant,S0,43,F_G@precision0.005,best_standalone@precision0.005,0.005,592,227,227,26,147,-121
+yelpchi_restaurant,S0,43,F_N@precision0.005,best_standalone@precision0.005,0.005,592,0,0,0,0,0
+yelpchi_restaurant,S0,43,F_G@precision0.01,best_standalone@precision0.01,0.01,1183,532,532,46,249,-203
+yelpchi_restaurant,S0,43,F_N@precision0.01,best_standalone@precision0.01,0.01,1183,0,0,0,0,0
+yelpchi_restaurant,S0,43,F_G@precision0.02,best_standalone@precision0.02,0.02,2366,987,987,40,327,-287
+yelpchi_restaurant,S0,43,F_N@precision0.02,best_standalone@precision0.02,0.02,2366,0,0,0,0,0
+yelpchi_restaurant,S0,43,F_G@precision0.05,best_standalone@precision0.05,0.05,5914,1945,1945,8,232,-224
+yelpchi_restaurant,S0,43,F_N@precision0.05,best_standalone@precision0.05,0.05,5914,0,0,0,0,0
+yelpchi_restaurant,S0,43,F_G@precision0.10,best_standalone@precision0.10,0.10,11828,1058,1058,0,17,-17
+yelpchi_restaurant,S0,43,F_N@precision0.10,best_standalone@precision0.10,0.10,11828,0,0,0,0,0
+yelpchi_restaurant,S0,43,F_G@precision0.20,best_standalone@precision0.20,0.20,23655,7243,7243,0,0,0
+yelpchi_restaurant,S0,43,F_N@precision0.20,best_standalone@precision0.20,0.20,23655,0,0,0,0,0

@@ -1,0 +1,97 @@
+{
+ "protocol_version": "v1.3",
+ "freeze_timestamp": "2026-10-23T17:54:30+00:00",
+ "explanations": [
+  {
+   "explanation_id": "E1",
+   "name": "Access to additional information",
+   "contrast_ids": [
+    "INFO_RA",
+    "INFO_P",
+    "INFO_P_TREE"
+   ],
+   "condition": "full observed context, primary split, all five seeds; matched MLP structure/search/criterion",
+   "metrics": [
+    "AP",
+    "precision@0.001",
+    "precision@0.005",
+    "precision@0.01",
+    "precision@0.02",
+    "precision@0.05",
+    "precision@0.10",
+    "precision@0.20"
+   ],
+   "expected_pattern": "positive stepwise gains D0 -> B4a -> B5 (and B4b -> B6 supplementary)",
+   "weakening_pattern": "little improvement, reversed effect, or intervals spanning zero",
+   "support_rule": "cells with k < 50 flagged coarse_queue; natural groups with < 100 evaluation reviews or < 20 per class flagged support_limited; undefined metrics reported as NA with reason; cells are never merged or dropped after seeing performance (L239, L298, L303)"
+  },
+  {
+   "explanation_id": "E2",
+   "name": "Processing beyond static summaries",
+   "contrast_ids": [
+    "GRAPH_G1_B5",
+    "GRAPH_G2_B5",
+    "GRAPH_G1_B6",
+    "GRAPH_G2_B6",
+    "ARCH",
+    "CTX_FULL_NONE",
+    "CTX_PARTIAL_NONE",
+    "CTX_FULL_PARTIAL",
+    "NATGROUP_A5P_MINUS_A0"
+   ],
+   "condition": "full context for GRAPH_*; Stage 12A levels C0/CP(0.25, masks 260101-3)/CFULL for CTX_* (primary controlled prediction); author natural groups A5p vs A0 (secondary, observational)",
+   "metrics": [
+    "AP",
+    "precision@0.001",
+    "precision@0.005",
+    "precision@0.01",
+    "precision@0.02",
+    "precision@0.05",
+    "precision@0.10",
+    "precision@0.20"
+   ],
+   "expected_pattern": "G1/G2 retain an advantage over both B5 and B6; CTX_FULL_NONE = Gap(CFULL) - Gap(C0) > 0 for each graph/comparator pair at every budget and AP; no monotone ordering imposed on CP; natural-group gap larger for A5p than A0",
+   "weakening_pattern": "opposite-sign contrast weakens; interval spanning both directions leaves unresolved; a larger gap with a negative absolute gap at CFULL is not a useful graph advantage",
+   "support_rule": "cells with k < 50 flagged coarse_queue; natural groups with < 100 evaluation reviews or < 20 per class flagged support_limited; undefined metrics reported as NA with reason; cells are never merged or dropped after seeing performance (L239, L298, L303)"
+  },
+  {
+   "explanation_id": "E3",
+   "name": "Complementary ranking errors",
+   "contrast_ids": [
+    "FUSION_STANDALONE",
+    "FUSION_CONTROL",
+    "POLICY_SWITCH",
+    "GRAPH_POLICY_PREMIUM"
+   ],
+   "condition": "full-context fusion with validation-frozen components and alpha; same selection opportunities",
+   "metrics": [
+    "AP",
+    "precision@0.001",
+    "precision@0.005",
+    "precision@0.01",
+    "precision@0.02",
+    "precision@0.05",
+    "precision@0.10",
+    "precision@0.20"
+   ],
+   "expected_pattern": "fusion brings in more positives than it removes (entering_pos > leaving_pos) and improves on the validation-selected standalone; F_G vs F_N reported without attributing a share to relational information",
+   "weakening_pattern": "entering positives <= leaving positives, negative or zero-spanning intervals; low score correlation or large weights alone are not evidence",
+   "support_rule": "cells with k < 50 flagged coarse_queue; natural groups with < 100 evaluation reviews or < 20 per class flagged support_limited; undefined metrics reported as NA with reason; cells are never merged or dropped after seeing performance (L239, L298, L303)"
+  }
+ ],
+ "references": {
+  "precision_difference": [
+   0.01,
+   0.02,
+   0.05
+  ],
+  "note": "0.02 = two extra source-labeled positives per 100 inspected; not adoption cutoffs"
+ },
+ "unsupported_cell_handling": "cells with k < 50 flagged coarse_queue; natural groups with < 100 evaluation reviews or < 20 per class flagged support_limited; undefined metrics reported as NA with reason; cells are never merged or dropped after seeing performance (L239, L298, L303)",
+ "evidence_classes": [
+  "supporting pattern",
+  "opposing pattern",
+  "uncertain",
+  "support limited"
+ ]
+}

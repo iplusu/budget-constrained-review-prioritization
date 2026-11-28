@@ -1,0 +1,15 @@
+dataset_id,split_id,seed,component_a,component_b,budget,overlap,unique_a,unique_b,pos_overlap,pos_unique_a,pos_unique_b,fusion
+yelpchi_restaurant,S0,44,B2,G2,0.001,14,105,105,14,4,26,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.001,14,105,105,14,4,86,F_N
+yelpchi_restaurant,S0,44,B2,G2,0.005,16,576,576,14,7,143,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.005,16,576,576,15,6,328,F_N
+yelpchi_restaurant,S0,44,B2,G2,0.01,19,1164,1164,14,9,246,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.01,26,1157,1157,20,3,566,F_N
+yelpchi_restaurant,S0,44,B2,G2,0.02,56,2310,2310,18,17,396,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.02,57,2309,2309,30,5,827,F_N
+yelpchi_restaurant,S0,44,B2,G2,0.05,295,5619,5619,62,20,753,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.05,308,5606,5606,81,1,1113,F_N
+yelpchi_restaurant,S0,44,B2,G2,0.10,1178,10650,10650,139,3,1084,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.10,1196,10632,10632,142,0,1104,F_N
+yelpchi_restaurant,S0,44,B2,G2,0.20,4755,18900,18900,242,0,1004,F_G
+yelpchi_restaurant,S0,44,B2,B6,0.20,4650,19005,19005,242,0,1004,F_N

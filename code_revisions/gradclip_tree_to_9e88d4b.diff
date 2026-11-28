@@ -1,0 +1,69 @@
+diff -ru -x __pycache__ v13_gradclip_20261023/src/ecr/cli.py v13_hgtfix_20261030/src/ecr/cli.py
+--- v13_gradclip_20261023/src/ecr/cli.py	2026-10-23 12:37:01.680477591 -0400
++++ v13_hgtfix_20261030/src/ecr/cli.py	2026-10-30 20:21:16.053059054 -0400
+@@ -670,6 +670,26 @@
+     return res["scores"], extra, (log if a.tune else []), settings[i]
+ 
+ 
++def _legacy_v13_deps_ok(man, P, d, rid) -> bool:
++    """HGT_FIX_20261030 (user-approved variant, 2026-10-30): mixed-root provenance exception.
++    Rows produced under the pinned immutable prior v1.3 tree are accepted ONLY if their recorded
++    dependency map matches that tree's map exactly (recomputed at runtime from the prior tree).
++    Fail-closed: any other mismatch returns False and the caller raises."""
++    try:
++        cur = score_dependencies(P, d, rid)
++        src = Path(C.PRIOR_V13_TREE) / "src" / "ecr"
++        if not src.is_dir():
++            return False
++        prior_source = {str(p.relative_to(src)): C.file_sha256(p) for p in sorted(src.rglob("*.py"))}
++        if set(prior_source) != set(cur["source"]):
++            return False
++        prior = dict(cur)
++        prior["source"] = prior_source
++        return man.get("dependencies") == prior and man.get("config_hash") == _digest(prior)
++    except Exception:
++        return False
++
++
+ # --- select ------------------------------------------------------------------------------------
+ def _load_scores(P, rid, d=None) -> pd.DataFrame | None:
+     """Single trust boundary for selection, evaluation, resampling and lane reuse (L175/506).
+@@ -697,7 +717,9 @@
+         raise RuntimeError(f"{rid}: producer/registry identity mismatch")
+     deps = score_dependencies(P, d, rid)
+     if man.get("dependencies") != deps or man.get("config_hash") != _digest(deps):
+-        raise RuntimeError(f"{rid}: different configuration or stale dependencies")
++        # HGT_FIX_20261030: documented user-approved variant (decision_log + _legacy_v13_deps_ok)
++        if not _legacy_v13_deps_ok(man, P, d, rid):
++            raise RuntimeError(f"{rid}: different configuration or stale dependencies")
+     if man.get("setting") not in deps["settings"]:
+         raise RuntimeError(f"{rid}: selected setting is not registered for this producer")
+     for k in ("config_hash", "attempt_id", "score_sha256", "feature_hash", "edge_hash"):
+diff -ru -x __pycache__ v13_gradclip_20261023/src/ecr/config.py v13_hgtfix_20261030/src/ecr/config.py
+--- v13_gradclip_20261023/src/ecr/config.py	2026-10-23 13:54:24.308507201 -0400
++++ v13_hgtfix_20261030/src/ecr/config.py	2026-10-30 20:21:16.053059054 -0400
+@@ -15,6 +15,7 @@
+ 
+ PROTOCOL_VERSION = "v1.3"
+ REPO_ROOT = Path(__file__).resolve().parents[2]
++PRIOR_V13_TREE = os.environ.get("ECR_PRIOR_V13_TREE", "<prior-v1.3-tree>")  # HGT_FIX_20261030: immutable prior tree for mixed-root provenance exception
+ PROTOCOL_PATH = REPO_ROOT / "protocol" / "protocol_v1_1.txt"
+ DECISION_LOG_PATH = REPO_ROOT / "phase1" / "decision_log.csv"
+ 
+diff -ru -x __pycache__ v13_gradclip_20261023/src/ecr/models/graphsage.py v13_hgtfix_20261030/src/ecr/models/graphsage.py
+--- v13_gradclip_20261023/src/ecr/models/graphsage.py	2026-10-23 12:37:18.535501920 -0400
++++ v13_hgtfix_20261030/src/ecr/models/graphsage.py	2026-10-30 06:22:26.586407959 -0400
+@@ -55,7 +55,12 @@
+                 out = self.convs[layer](x, ei)
+                 msg = {t: out[offs[t]:offs[t] + h[t].shape[0]] for t in NODE_TYPES}
+             else:
+-                msg = self.convs[layer](h, edges)
++                # ponytail: HGT attention logits (q*d*k*d elementwise product, fp16 under autocast) overflow
++                # fp16 max 65504 once unnormalized embeddings grow (~epoch 10-12, seed-dependent; confirmed
++                # max|q|~1.2e3 -> product 8.5e5 -> inf -> softmax inf-inf -> NaN). fp32 message pass is the
++                # standard attention fix; shared proj/root/readout keep G1-identical fp16. No scope/structure change.
++                with torch.autocast("cuda", enabled=False):
++                    msg = self.convs[layer]({t: h[t].float() for t in NODE_TYPES}, edges)
+             return {t: (msg[t] if msg.get(t) is not None else torch.zeros_like(h[t])) * has_in[t]
+                     for t in NODE_TYPES}
+ 

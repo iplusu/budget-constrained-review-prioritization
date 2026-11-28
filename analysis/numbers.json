@@ -1,0 +1,865 @@
+{
+ "B2_valAP_S0_yelpchi_hotel": {
+  "42": 0.00126,
+  "43": 0.00112,
+  "44": 0.00118,
+  "45": 0.00112,
+  "46": 0.04896
+ },
+ "B2_valAP_S0_yelpchi_restaurant": {
+  "42": 0.01187,
+  "43": 0.23976,
+  "44": 0.01461,
+  "45": 0.01053,
+  "46": 0.19807
+ },
+ "B2_valAP_S0_yelpnyc": {
+  "42": 0.19025,
+  "43": 0.14081,
+  "44": 0.1864,
+  "45": 0.10384,
+  "46": 0.23692
+ },
+ "S0AP_ARCH_yelpchi_hotel": {
+  "diff": -0.1289,
+  "evidence": "opposing pattern",
+  "hi": -0.0635,
+  "lo": -0.1934
+ },
+ "S0AP_ARCH_yelpchi_restaurant": {
+  "diff": 0.0259,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.0361,
+  "lo": 0.015
+ },
+ "S0AP_ARCH_yelpnyc": {
+  "diff": -0.0128,
+  "evidence": "opposing pattern",
+  "hi": -0.0084,
+  "lo": -0.0175
+ },
+ "S0AP_GRAPH_G1_B5_yelpchi_hotel": {
+  "diff": 0.0962,
+  "evidence": "favors_first",
+  "hi": 0.1588,
+  "lo": 0.0259
+ },
+ "S0AP_GRAPH_G1_B5_yelpchi_restaurant": {
+  "diff": -0.1091,
+  "evidence": "favors_comparator",
+  "hi": -0.0808,
+  "lo": -0.1355
+ },
+ "S0AP_GRAPH_G1_B5_yelpnyc": {
+  "diff": -0.0044,
+  "evidence": "uncertain",
+  "hi": 0.0036,
+  "lo": -0.0122
+ },
+ "S0AP_GRAPH_G1_B6_yelpchi_hotel": {
+  "diff": -0.1267,
+  "evidence": "favors_comparator",
+  "hi": -0.0538,
+  "lo": -0.2001
+ },
+ "S0AP_GRAPH_G1_B6_yelpchi_restaurant": {
+  "diff": -0.2771,
+  "evidence": "favors_comparator",
+  "hi": -0.2364,
+  "lo": -0.314
+ },
+ "S0AP_GRAPH_G1_B6_yelpnyc": {
+  "diff": -0.0653,
+  "evidence": "favors_comparator",
+  "hi": -0.051,
+  "lo": -0.0786
+ },
+ "S0AP_GRAPH_G2_B5_yelpchi_hotel": {
+  "diff": -0.0327,
+  "evidence": "uncertain",
+  "hi": 0.0057,
+  "lo": -0.0765
+ },
+ "S0AP_GRAPH_G2_B5_yelpchi_restaurant": {
+  "diff": -0.0831,
+  "evidence": "favors_comparator",
+  "hi": -0.0534,
+  "lo": -0.1118
+ },
+ "S0AP_GRAPH_G2_B5_yelpnyc": {
+  "diff": -0.0172,
+  "evidence": "favors_comparator",
+  "hi": -0.0095,
+  "lo": -0.0251
+ },
+ "S0AP_GRAPH_G2_B6_yelpchi_hotel": {
+  "diff": -0.2556,
+  "evidence": "favors_comparator",
+  "hi": -0.1656,
+  "lo": -0.3421
+ },
+ "S0AP_GRAPH_G2_B6_yelpchi_restaurant": {
+  "diff": -0.2511,
+  "evidence": "favors_comparator",
+  "hi": -0.2107,
+  "lo": -0.2891
+ },
+ "S0AP_GRAPH_G2_B6_yelpnyc": {
+  "diff": -0.0781,
+  "evidence": "favors_comparator",
+  "hi": -0.0624,
+  "lo": -0.0927
+ },
+ "S0AP_GRAPH_POLICY_PREMIUM_yelpchi_hotel": {
+  "diff": -0.1114,
+  "evidence": "favors_comparator",
+  "hi": -0.0351,
+  "lo": -0.1859
+ },
+ "S0AP_GRAPH_POLICY_PREMIUM_yelpchi_restaurant": {
+  "diff": -0.2492,
+  "evidence": "favors_comparator",
+  "hi": -0.2091,
+  "lo": -0.2867
+ },
+ "S0AP_GRAPH_POLICY_PREMIUM_yelpnyc": {
+  "diff": -0.0569,
+  "evidence": "favors_comparator",
+  "hi": -0.0443,
+  "lo": -0.0685
+ },
+ "S0AP_INFO_P_TREE_yelpchi_hotel": {
+  "diff": 0.0908,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.1477,
+  "lo": 0.0323
+ },
+ "S0AP_INFO_P_TREE_yelpchi_restaurant": {
+  "diff": 0.0805,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.1017,
+  "lo": 0.0584
+ },
+ "S0AP_INFO_P_TREE_yelpnyc": {
+  "diff": 0.0334,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.0432,
+  "lo": 0.0238
+ },
+ "S0AP_INFO_P_yelpchi_hotel": {
+  "diff": 0.0372,
+  "evidence": "uncertain",
+  "hi": 0.0752,
+  "lo": -0.0027
+ },
+ "S0AP_INFO_P_yelpchi_restaurant": {
+  "diff": -0.0162,
+  "evidence": "opposing pattern",
+  "hi": -0.0013,
+  "lo": -0.0337
+ },
+ "S0AP_INFO_P_yelpnyc": {
+  "diff": -0.002,
+  "evidence": "uncertain",
+  "hi": 0.0066,
+  "lo": -0.0114
+ },
+ "S0AP_INFO_RA_yelpchi_hotel": {
+  "diff": 0.3332,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.4909,
+  "lo": 0.2034
+ },
+ "S0AP_INFO_RA_yelpchi_restaurant": {
+  "diff": 0.2588,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.2924,
+  "lo": 0.229
+ },
+ "S0AP_INFO_RA_yelpnyc": {
+  "diff": 0.1163,
+  "evidence": "supporting pattern (if predicted positive)",
+  "hi": 0.1314,
+  "lo": 0.1015
+ },
+ "S0_AP_yelpchi_hotel_B0": [
+  0.0012,
+  0.0001
+ ],
+ "S0_AP_yelpchi_hotel_B1": [
+  0.1078,
+  0.0
+ ],
+ "S0_AP_yelpchi_hotel_B2": [
+  0.0105,
+  0.0204
+ ],
+ "S0_AP_yelpchi_hotel_B3": [
+  0.5344,
+  0.0147
+ ],
+ "S0_AP_yelpchi_hotel_B4a": [
+  0.3633,
+  0.0245
+ ],
+ "S0_AP_yelpchi_hotel_B4b": [
+  0.5326,
+  0.0277
+ ],
+ "S0_AP_yelpchi_hotel_B5": [
+  0.4005,
+  0.0636
+ ],
+ "S0_AP_yelpchi_hotel_B6": [
+  0.6234,
+  0.0239
+ ],
+ "S0_AP_yelpchi_hotel_D0": [
+  0.0301,
+  0.0164
+ ],
+ "S0_AP_yelpchi_hotel_G1": [
+  0.4967,
+  0.0191
+ ],
+ "S0_AP_yelpchi_hotel_G2": [
+  0.3678,
+  0.0781
+ ],
+ "S0_AP_yelpchi_restaurant_B0": [
+  0.0106,
+  0.0003
+ ],
+ "S0_AP_yelpchi_restaurant_B1": [
+  0.1735,
+  0.0
+ ],
+ "S0_AP_yelpchi_restaurant_B2": [
+  0.0967,
+  0.1138
+ ],
+ "S0_AP_yelpchi_restaurant_B3": [
+  0.4066,
+  0.0026
+ ],
+ "S0_AP_yelpchi_restaurant_B4a": [
+  0.382,
+  0.0826
+ ],
+ "S0_AP_yelpchi_restaurant_B4b": [
+  0.4533,
+  0.1101
+ ],
+ "S0_AP_yelpchi_restaurant_B5": [
+  0.3658,
+  0.1227
+ ],
+ "S0_AP_yelpchi_restaurant_B6": [
+  0.5338,
+  0.0822
+ ],
+ "S0_AP_yelpchi_restaurant_D0": [
+  0.1232,
+  0.0992
+ ],
+ "S0_AP_yelpchi_restaurant_G1": [
+  0.2567,
+  0.135
+ ],
+ "S0_AP_yelpchi_restaurant_G2": [
+  0.2826,
+  0.1403
+ ],
+ "S0_AP_yelpnyc_B0": [
+  0.1021,
+  0.0014
+ ],
+ "S0_AP_yelpnyc_B1": [
+  0.2507,
+  0.0
+ ],
+ "S0_AP_yelpnyc_B2": [
+  0.1745,
+  0.0536
+ ],
+ "S0_AP_yelpnyc_B3": [
+  0.3588,
+  0.0008
+ ],
+ "S0_AP_yelpnyc_B4a": [
+  0.324,
+  0.0141
+ ],
+ "S0_AP_yelpnyc_B4b": [
+  0.3495,
+  0.0172
+ ],
+ "S0_AP_yelpnyc_B5": [
+  0.322,
+  0.0289
+ ],
+ "S0_AP_yelpnyc_B6": [
+  0.3829,
+  0.0145
+ ],
+ "S0_AP_yelpnyc_D0": [
+  0.2077,
+  0.0288
+ ],
+ "S0_AP_yelpnyc_G1": [
+  0.3176,
+  0.0213
+ ],
+ "S0_AP_yelpnyc_G2": [
+  0.3048,
+  0.0332
+ ],
+ "S0_AUC_yelpchi_hotel_B0": [
+  0.5017,
+  0.0164
+ ],
+ "S0_AUC_yelpchi_hotel_B1": [
+  0.9722,
+  0.0
+ ],
+ "S0_AUC_yelpchi_hotel_B2": [
+  0.5833,
+  0.1995
+ ],
+ "S0_AUC_yelpchi_hotel_B3": [
+  0.9975,
+  0.0004
+ ],
+ "S0_AUC_yelpchi_hotel_B4a": [
+  0.9836,
+  0.0093
+ ],
+ "S0_AUC_yelpchi_hotel_B4b": [
+  0.996,
+  0.0037
+ ],
+ "S0_AUC_yelpchi_hotel_B5": [
+  0.9893,
+  0.0071
+ ],
+ "S0_AUC_yelpchi_hotel_B6": [
+  0.999,
+  0.0002
+ ],
+ "S0_AUC_yelpchi_hotel_D0": [
+  0.8768,
+  0.0754
+ ],
+ "S0_AUC_yelpchi_hotel_G1": [
+  0.9951,
+  0.0074
+ ],
+ "S0_AUC_yelpchi_hotel_G2": [
+  0.9875,
+  0.0197
+ ],
+ "S0_AUC_yelpchi_restaurant_B0": [
+  0.4996,
+  0.012
+ ],
+ "S0_AUC_yelpchi_restaurant_B1": [
+  0.9006,
+  0.0
+ ],
+ "S0_AUC_yelpchi_restaurant_B2": [
+  0.6533,
+  0.2015
+ ],
+ "S0_AUC_yelpchi_restaurant_B3": [
+  0.9861,
+  0.0001
+ ],
+ "S0_AUC_yelpchi_restaurant_B4a": [
+  0.9828,
+  0.002
+ ],
+ "S0_AUC_yelpchi_restaurant_B4b": [
+  0.9867,
+  0.0026
+ ],
+ "S0_AUC_yelpchi_restaurant_B5": [
+  0.9823,
+  0.0036
+ ],
+ "S0_AUC_yelpchi_restaurant_B6": [
+  0.9899,
+  0.0017
+ ],
+ "S0_AUC_yelpchi_restaurant_D0": [
+  0.8145,
+  0.0741
+ ],
+ "S0_AUC_yelpchi_restaurant_G1": [
+  0.9634,
+  0.0166
+ ],
+ "S0_AUC_yelpchi_restaurant_G2": [
+  0.9721,
+  0.0102
+ ],
+ "S0_AUC_yelpnyc_B0": [
+  0.4983,
+  0.0045
+ ],
+ "S0_AUC_yelpnyc_B1": [
+  0.7467,
+  0.0
+ ],
+ "S0_AUC_yelpnyc_B2": [
+  0.6116,
+  0.0931
+ ],
+ "S0_AUC_yelpnyc_B3": [
+  0.828,
+  0.0005
+ ],
+ "S0_AUC_yelpnyc_B4a": [
+  0.8146,
+  0.0069
+ ],
+ "S0_AUC_yelpnyc_B4b": [
+  0.8263,
+  0.0061
+ ],
+ "S0_AUC_yelpnyc_B5": [
+  0.8131,
+  0.0169
+ ],
+ "S0_AUC_yelpnyc_B6": [
+  0.8438,
+  0.0048
+ ],
+ "S0_AUC_yelpnyc_D0": [
+  0.6829,
+  0.0463
+ ],
+ "S0_AUC_yelpnyc_G1": [
+  0.8194,
+  0.0117
+ ],
+ "S0_AUC_yelpnyc_G2": [
+  0.8083,
+  0.0226
+ ],
+ "S0_TP_yelpchi_hotel_B1_0.001": 20.0,
+ "S0_TP_yelpchi_hotel_B1_0.005": 53.0,
+ "S0_TP_yelpchi_hotel_B1_0.01": 73.0,
+ "S0_TP_yelpchi_hotel_B1_0.02": 89.0,
+ "S0_TP_yelpchi_hotel_B2_0.001": 2.0,
+ "S0_TP_yelpchi_hotel_B2_0.005": 6.6,
+ "S0_TP_yelpchi_hotel_B2_0.01": 11.2,
+ "S0_TP_yelpchi_hotel_B2_0.02": 17.6,
+ "S0_TP_yelpchi_hotel_B4b_0.001": 57.2,
+ "S0_TP_yelpchi_hotel_B4b_0.005": 105.6,
+ "S0_TP_yelpchi_hotel_B4b_0.01": 114.2,
+ "S0_TP_yelpchi_hotel_B4b_0.02": 116.0,
+ "S0_TP_yelpchi_hotel_B5_0.001": 45.8,
+ "S0_TP_yelpchi_hotel_B5_0.005": 83.8,
+ "S0_TP_yelpchi_hotel_B5_0.01": 100.6,
+ "S0_TP_yelpchi_hotel_B5_0.02": 108.6,
+ "S0_TP_yelpchi_hotel_B6_0.001": 62.6,
+ "S0_TP_yelpchi_hotel_B6_0.005": 113.4,
+ "S0_TP_yelpchi_hotel_B6_0.01": 116.2,
+ "S0_TP_yelpchi_hotel_B6_0.02": 117.8,
+ "S0_TP_yelpchi_hotel_G1_0.001": 50.8,
+ "S0_TP_yelpchi_hotel_G1_0.005": 104.8,
+ "S0_TP_yelpchi_hotel_G1_0.01": 116.2,
+ "S0_TP_yelpchi_hotel_G1_0.02": 117.6,
+ "S0_TP_yelpchi_hotel_G2_0.001": 41.8,
+ "S0_TP_yelpchi_hotel_G2_0.005": 77.4,
+ "S0_TP_yelpchi_hotel_G2_0.01": 97.2,
+ "S0_TP_yelpchi_hotel_G2_0.02": 108.2,
+ "S0_TP_yelpchi_restaurant_B1_0.001": 66.0,
+ "S0_TP_yelpchi_restaurant_B1_0.005": 183.0,
+ "S0_TP_yelpchi_restaurant_B1_0.01": 273.0,
+ "S0_TP_yelpchi_restaurant_B1_0.02": 415.0,
+ "S0_TP_yelpchi_restaurant_B2_0.001": 34.8,
+ "S0_TP_yelpchi_restaurant_B2_0.005": 117.2,
+ "S0_TP_yelpchi_restaurant_B2_0.01": 155.2,
+ "S0_TP_yelpchi_restaurant_B2_0.02": 203.6,
+ "S0_TP_yelpchi_restaurant_B4b_0.001": 90.4,
+ "S0_TP_yelpchi_restaurant_B4b_0.005": 340.2,
+ "S0_TP_yelpchi_restaurant_B4b_0.01": 527.8,
+ "S0_TP_yelpchi_restaurant_B4b_0.02": 805.8,
+ "S0_TP_yelpchi_restaurant_B5_0.001": 77.6,
+ "S0_TP_yelpchi_restaurant_B5_0.005": 278.0,
+ "S0_TP_yelpchi_restaurant_B5_0.01": 436.4,
+ "S0_TP_yelpchi_restaurant_B5_0.02": 684.0,
+ "S0_TP_yelpchi_restaurant_B6_0.001": 102.6,
+ "S0_TP_yelpchi_restaurant_B6_0.005": 384.6,
+ "S0_TP_yelpchi_restaurant_B6_0.01": 609.4,
+ "S0_TP_yelpchi_restaurant_B6_0.02": 887.4,
+ "S0_TP_yelpchi_restaurant_G1_0.001": 56.2,
+ "S0_TP_yelpchi_restaurant_G1_0.005": 215.8,
+ "S0_TP_yelpchi_restaurant_G1_0.01": 338.2,
+ "S0_TP_yelpchi_restaurant_G1_0.02": 525.8,
+ "S0_TP_yelpchi_restaurant_G2_0.001": 63.4,
+ "S0_TP_yelpchi_restaurant_G2_0.005": 228.4,
+ "S0_TP_yelpchi_restaurant_G2_0.01": 362.0,
+ "S0_TP_yelpchi_restaurant_G2_0.02": 554.6,
+ "S0_TP_yelpnyc_B1_0.001": 30.0,
+ "S0_TP_yelpnyc_B1_0.005": 122.0,
+ "S0_TP_yelpnyc_B1_0.01": 225.0,
+ "S0_TP_yelpnyc_B1_0.02": 421.0,
+ "S0_TP_yelpnyc_B2_0.001": 20.4,
+ "S0_TP_yelpnyc_B2_0.005": 88.8,
+ "S0_TP_yelpnyc_B2_0.01": 170.2,
+ "S0_TP_yelpnyc_B2_0.02": 325.6,
+ "S0_TP_yelpnyc_B4b_0.001": 40.8,
+ "S0_TP_yelpnyc_B4b_0.005": 175.4,
+ "S0_TP_yelpnyc_B4b_0.01": 326.4,
+ "S0_TP_yelpnyc_B4b_0.02": 585.4,
+ "S0_TP_yelpnyc_B5_0.001": 39.2,
+ "S0_TP_yelpnyc_B5_0.005": 159.2,
+ "S0_TP_yelpnyc_B5_0.01": 291.8,
+ "S0_TP_yelpnyc_B5_0.02": 527.0,
+ "S0_TP_yelpnyc_B6_0.001": 50.2,
+ "S0_TP_yelpnyc_B6_0.005": 200.4,
+ "S0_TP_yelpnyc_B6_0.01": 359.2,
+ "S0_TP_yelpnyc_B6_0.02": 630.0,
+ "S0_TP_yelpnyc_G1_0.001": 30.6,
+ "S0_TP_yelpnyc_G1_0.005": 139.6,
+ "S0_TP_yelpnyc_G1_0.01": 271.2,
+ "S0_TP_yelpnyc_G1_0.02": 498.6,
+ "S0_TP_yelpnyc_G2_0.001": 28.2,
+ "S0_TP_yelpnyc_G2_0.005": 137.8,
+ "S0_TP_yelpnyc_G2_0.01": 258.8,
+ "S0_TP_yelpnyc_G2_0.02": 489.2,
+ "S0_k_yelpchi_hotel_0.001": 104,
+ "S0_k_yelpchi_hotel_0.005": 517,
+ "S0_k_yelpchi_hotel_0.01": 1033,
+ "S0_k_yelpchi_hotel_0.02": 2066,
+ "S0_k_yelpchi_restaurant_0.001": 119,
+ "S0_k_yelpchi_restaurant_0.005": 592,
+ "S0_k_yelpchi_restaurant_0.01": 1183,
+ "S0_k_yelpchi_restaurant_0.02": 2366,
+ "S0_k_yelpnyc_0.001": 54,
+ "S0_k_yelpnyc_0.005": 270,
+ "S0_k_yelpnyc_0.01": 539,
+ "S0_k_yelpnyc_0.02": 1078,
+ "best_standalone_S0_AP_yelpchi_hotel": {
+  "B3": 1,
+  "B6": 4
+ },
+ "best_standalone_S0_AP_yelpchi_restaurant": {
+  "B6": 5
+ },
+ "best_standalone_S0_AP_yelpnyc": {
+  "B6": 5
+ },
+ "cohort_yelpchi_hotel": {
+  "test": {
+   "n": 103251,
+   "pos": 118,
+   "prev": 0.0011
+  },
+  "train": {
+   "n": 481829,
+   "pos": 545,
+   "prev": 0.0011
+  },
+  "validation": {
+   "n": 103248,
+   "pos": 116,
+   "prev": 0.0011
+  }
+ },
+ "cohort_yelpchi_restaurant": {
+  "test": {
+   "n": 118272,
+   "pos": 1246,
+   "prev": 0.0105
+  },
+  "train": {
+   "n": 551927,
+   "pos": 5810,
+   "prev": 0.0105
+  },
+  "validation": {
+   "n": 118270,
+   "pos": 1245,
+   "prev": 0.0105
+  }
+ },
+ "cohort_yelpnyc": {
+  "test": {
+   "n": 53860,
+   "pos": 5534,
+   "prev": 0.1027
+  },
+  "train": {
+   "n": 251335,
+   "pos": 25819,
+   "prev": 0.1027
+  },
+  "validation": {
+   "n": 53857,
+   "pos": 5532,
+   "prev": 0.1027
+  }
+ },
+ "count_ARCH": {
+  "n": 72,
+  "opposing pattern": 30,
+  "supporting pattern (if predicted positive)": 7,
+  "uncertain": 35
+ },
+ "count_ARCH_S0": {
+  "n": 24,
+  "opposing pattern": 10,
+  "supporting pattern (if predicted positive)": 6,
+  "uncertain": 8
+ },
+ "count_ARCH_S1": {
+  "n": 24,
+  "opposing pattern": 7,
+  "supporting pattern (if predicted positive)": 1,
+  "uncertain": 16
+ },
+ "count_ARCH_S2": {
+  "n": 24,
+  "opposing pattern": 13,
+  "uncertain": 11
+ },
+ "count_FUSION_CONTROL": {
+  "n": 72,
+  "opposing pattern": 50,
+  "uncertain": 22
+ },
+ "count_FUSION_CONTROL_S0": {
+  "n": 24,
+  "opposing pattern": 18,
+  "uncertain": 6
+ },
+ "count_FUSION_CONTROL_S1": {
+  "n": 24,
+  "opposing pattern": 14,
+  "uncertain": 10
+ },
+ "count_FUSION_CONTROL_S2": {
+  "n": 24,
+  "opposing pattern": 18,
+  "uncertain": 6
+ },
+ "count_FUSION_STANDALONE": {
+  "n": 72,
+  "opposing pattern": 50,
+  "uncertain": 22
+ },
+ "count_FUSION_STANDALONE_S0": {
+  "n": 24,
+  "opposing pattern": 18,
+  "uncertain": 6
+ },
+ "count_FUSION_STANDALONE_S1": {
+  "n": 24,
+  "opposing pattern": 14,
+  "uncertain": 10
+ },
+ "count_FUSION_STANDALONE_S2": {
+  "n": 24,
+  "opposing pattern": 18,
+  "uncertain": 6
+ },
+ "count_GRAPH_G1_B5": {
+  "comparator": 11,
+  "first": 22,
+  "n": 72,
+  "uncertain": 39
+ },
+ "count_GRAPH_G1_B6": {
+  "comparator": 53,
+  "first": 0,
+  "n": 72,
+  "uncertain": 19
+ },
+ "count_GRAPH_G1_BESTNONGRAPH": {
+  "n": 72,
+  "opposing pattern": 53,
+  "uncertain": 19
+ },
+ "count_GRAPH_G1_BESTNONGRAPH_S0": {
+  "n": 24,
+  "opposing pattern": 19,
+  "uncertain": 5
+ },
+ "count_GRAPH_G1_BESTNONGRAPH_S1": {
+  "n": 24,
+  "opposing pattern": 16,
+  "uncertain": 8
+ },
+ "count_GRAPH_G1_BESTNONGRAPH_S2": {
+  "n": 24,
+  "opposing pattern": 18,
+  "uncertain": 6
+ },
+ "count_GRAPH_G1_N": {
+  "n": 72,
+  "opposing pattern": 53,
+  "uncertain": 19
+ },
+ "count_GRAPH_G1_N_S0": {
+  "n": 24,
+  "opposing pattern": 19,
+  "uncertain": 5
+ },
+ "count_GRAPH_G1_N_S1": {
+  "n": 24,
+  "opposing pattern": 16,
+  "uncertain": 8
+ },
+ "count_GRAPH_G1_N_S2": {
+  "n": 24,
+  "opposing pattern": 18,
+  "uncertain": 6
+ },
+ "count_GRAPH_G2_B5": {
+  "comparator": 27,
+  "first": 8,
+  "n": 72,
+  "uncertain": 37
+ },
+ "count_GRAPH_G2_B6": {
+  "comparator": 62,
+  "first": 0,
+  "n": 72,
+  "uncertain": 10
+ },
+ "count_GRAPH_G2_BESTNONGRAPH": {
+  "n": 72,
+  "opposing pattern": 62,
+  "uncertain": 10
+ },
+ "count_GRAPH_G2_BESTNONGRAPH_S0": {
+  "n": 24,
+  "opposing pattern": 22,
+  "uncertain": 2
+ },
+ "count_GRAPH_G2_BESTNONGRAPH_S1": {
+  "n": 24,
+  "opposing pattern": 17,
+  "uncertain": 7
+ },
+ "count_GRAPH_G2_BESTNONGRAPH_S2": {
+  "n": 24,
+  "opposing pattern": 23,
+  "uncertain": 1
+ },
+ "count_GRAPH_G2_N": {
+  "n": 72,
+  "opposing pattern": 62,
+  "uncertain": 10
+ },
+ "count_GRAPH_G2_N_S0": {
+  "n": 24,
+  "opposing pattern": 22,
+  "uncertain": 2
+ },
+ "count_GRAPH_G2_N_S1": {
+  "n": 24,
+  "opposing pattern": 17,
+  "uncertain": 7
+ },
+ "count_GRAPH_G2_N_S2": {
+  "n": 24,
+  "opposing pattern": 23,
+  "uncertain": 1
+ },
+ "count_GRAPH_POLICY_PREMIUM": {
+  "comparator": 50,
+  "first": 0,
+  "n": 72,
+  "uncertain": 22
+ },
+ "count_INFO_P": {
+  "n": 72,
+  "opposing pattern": 4,
+  "supporting pattern (if predicted positive)": 4,
+  "uncertain": 64
+ },
+ "count_INFO_P_S0": {
+  "n": 24,
+  "opposing pattern": 3,
+  "uncertain": 21
+ },
+ "count_INFO_P_S1": {
+  "n": 24,
+  "uncertain": 24
+ },
+ "count_INFO_P_S2": {
+  "n": 24,
+  "opposing pattern": 1,
+  "supporting pattern (if predicted positive)": 4,
+  "uncertain": 19
+ },
+ "count_INFO_P_TREE": {
+  "n": 72,
+  "supporting pattern (if predicted positive)": 41,
+  "uncertain": 31
+ },
+ "count_INFO_P_TREE_S0": {
+  "n": 24,
+  "supporting pattern (if predicted positive)": 15,
+  "uncertain": 9
+ },
+ "count_INFO_P_TREE_S1": {
+  "n": 24,
+  "supporting pattern (if predicted positive)": 13,
+  "uncertain": 11
+ },
+ "count_INFO_P_TREE_S2": {
+  "n": 24,
+  "supporting pattern (if predicted positive)": 13,
+  "uncertain": 11
+ },
+ "count_INFO_RA": {
+  "n": 72,
+  "supporting pattern (if predicted positive)": 71,
+  "uncertain": 1
+ },
+ "count_INFO_RA_S0": {
+  "n": 24,
+  "supporting pattern (if predicted positive)": 23,
+  "uncertain": 1
+ },
+ "count_INFO_RA_S1": {
+  "n": 24,
+  "supporting pattern (if predicted positive)": 24
+ },
+ "count_INFO_RA_S2": {
+  "n": 24,
+  "supporting pattern (if predicted positive)": 24
+ },
+ "count_POLICY_SWITCH": {
+  "n": 63,
+  "uncertain": 63
+ },
+ "count_POLICY_SWITCH_S0": {
+  "n": 21,
+  "uncertain": 21
+ },
+ "count_POLICY_SWITCH_S1": {
+  "n": 21,
+  "uncertain": 21
+ },
+ "count_POLICY_SWITCH_S2": {
+  "n": 21,
+  "uncertain": 21
+ },
+ "gva_rows": 648,
+ "nongraph_policy_S0_AP_yelpchi_hotel": {
+  "B3": 1,
+  "B6": 4
+ },
+ "nongraph_policy_S0_AP_yelpchi_restaurant": {
+  "B6": 5
+ },
+ "nongraph_policy_S0_AP_yelpnyc": {
+  "B6": 5
+ }
+}

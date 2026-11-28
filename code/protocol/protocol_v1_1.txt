@@ -1,0 +1,597 @@
+Review Prioritization Research Protocol
+Three Yelp datasets with matched baselines and controlled context access
+The authors  |  Version 1.1  |  October 1, 2026
+Please implement and run this study from the source data using the design below. We will measure the additional suspicious-review discoveries obtained from information access, graph processing, and model combination at limited investigation capacity, alongside their measured computing requirements. Start with the data audit and executable specification before full model training.
+Central research question
+Under limited investigation capacity, how much incremental value remains from complex graph models or model combination after information placement and comparison models are fairly aligned?
+We also ask under which information conditions and investigation budgets graph processing retains an advantage over credible nongraph alternatives, including nongraph fusion. No model is designated as the expected winner. Small, negative, and uncertain effects remain reportable results. The study provides evidence for considering graph implementation; it does not establish financial return on investment or realized benefits to consumers.
+Scope and first deliverable
+Analyze YelpNYC, YelpCHI Restaurant, and YelpCHI Hotel separately. Use common feature definitions, candidate families, comparison rules, and reporting standards. Fit preprocessing, text encoders, models, and selection rules within each dataset. The three datasets are parallel research settings; none is assigned a high information or low information role in advance. The primary experiment uses full observed context. Stage 12A is a required controlled experiment that restricts access to relational context while keeping the review cohort and label partitions fixed.
+The first deliverable is an audit report for all three datasets, proposed configurations, a complete run matrix, and a list of remaining data or design decisions, including the context-retention specification. This phase does not require comparative model-performance results. Review these outputs together before full training. Source inspection, implementation, synthetic checks, and a train/validation resource smoke test can proceed as specified. Resolve defaults using data support and resources, rather than selecting them from favorable model results.
+Build a new experiment pipeline and train new models under this protocol. Earlier model scores are not inputs to the primary results. Document any prior exposure to these datasets in the analysis plan; fresh code and new splits do not create independent, previously unseen data.
+Document component
+How to use it
+Stages 1 through 14 including 12A
+Research design, required models and controls, evaluation, and interpretation.
+Appendix A
+Locked rules, proposed defaults, and decisions that require data or engineering review.
+Appendix B
+Implementation order, module boundaries, and correctness checks.
+Appendix C
+Output files and the identifiers required to reproduce results.
+Appendix D
+Instructions that can be copied into an AI coding assistant.
+Changes in this revision
+This revision adds B6, a LightGBM model receiving the same information as B5; includes B6 in selection, fusion, policy, and split-sensitivity rules; and makes controlled context retention a required experiment. The original D0/B4a/B5 MLP sequence remains unchanged. Stage 10 adds a comparison between graph-containing and nongraph policies with explicit computing costs. All new comparisons and retention settings must be registered before new comparative performance is inspected. Record prior exposure to ECR results and the reason and date of this revision.
+Decision question and evidential scope
+Which observed information conditions and investigation capacities produce additional source-labeled suspicious-review discoveries from graph processing, beyond credible nongraph alternatives, and what extra computing resources are required? This is the operational question supported by the protocol. A decision about actual adoption also needs local values for investigation time, deployment and maintenance costs, the value of correctly adjudicated discoveries, and the consequences of errors. Those outcomes are not measured here.
+Joint text-behavior models, cold-start detection, and strong nongraph models with neighborhood aggregation already have precedents [1, 5]. The intended contribution is specific evidence about the remaining graph advantage under controlled information access and fixed investigation queues. A new model list, three Yelp datasets, or a positive HGT result alone does not establish that contribution.
+Stage 1 Audit source data and labels
+Preserve the original review, label, user, and business files. Record the source, acquisition date if known, file size, and SHA256 checksum in data_manifest.json. Use dataset IDs yelpnyc, yelpchi_restaurant, and yelpchi_hotel throughout the pipeline. Resolve the actual files and their provenance before assuming a particular published dataset variant.
+Join labels using documented identifiers
+Use a review ID or a composite key explicitly supported by the source documentation. Record join cardinality, unmatched rows, collisions, and conflicting labels. Do not join by reviewer name or text similarity alone.
+Verify what each raw label means. Values such as 0, 1, and -1 have no assumed interpretation. Preserve label_raw and the evidence for label_mapping.
+Remove duplicate copies of the same source review. Reviews with different IDs but identical text may be distinct posts; retain them unless the source establishes duplication. Report text duplication across partitions separately.
+Audit cross-dataset overlap in reviews, authors, and businesses using source identities. Dataset prefixes prevent storage collisions; they do not establish independence. Record overlap as unknown when it cannot be resolved.
+Label state
+Definition
+Supervised use
+positive
+Source-designated suspicious or nonrecommended review, after mapping is verified.
+Training loss only in train; evaluation only in the relevant labeled partition.
+negative
+Source-designated recommended or normal review, after mapping is verified.
+Training loss only in train; evaluation only in the relevant labeled partition.
+unlabeled
+No verified label, unresolved join, or unresolved conflict.
+Excluded from supervised loss and every evaluation denominator.
+Never fill an unknown label with zero. Labeled and unlabeled review collections may be distributed together; reconcile them explicitly with the source documentation, including the labeled and total counts where available [1]. Keep unlabeled reviews as context nodes only when their covariates and entity links are reliable. Record graph review counts separately from supervised and evaluation counts.
+The target population is the set of reviews with verified source labels. These are proxy labels for suspicious reviews, not adjudicated fraud. If reliable negative labels cannot be established, stop binary supervised evaluation and raise the task-definition issue. Positive-unlabeled learning does not remove the need for defensible evaluation labels [2].
+Describe the same structural quantities in all three datasets
+Quantity
+Required description
+Size and label coverage
+Reviews, users, businesses, positive labels, negative labels, and unlabeled reviews.
+Author context
+Reviews per author, median and 90th percentile, and singleton-author share.
+Business context
+Reviews per business, median and 90th percentile.
+Connectivity
+Distinct businesses per author and connected-component sizes.
+Information quality
+Missing text, rating, date, and entity IDs; text length and observed date range.
+Overlap and duplicates
+Cross-dataset identity overlap and within-dataset duplicate-text diagnostics.
+Calculate structural summaries in both the full context graph and the labeled evaluation population where applicable. Use the same definitions, and label the frame for each value. Observed degree describes this collection, not total activity on the platform. Do not carry forward an assumed positive rate or saturation pattern for Hotel.
+Required outputs are data_manifest.json, label_audit.csv, exclusion_log.csv, review_registry.parquet, dataset_profile.csv, and overlap_audit.csv. State whether each dataset has passed the label and cohort checks, and explain any unresolved item.
+Stage 2 Fix explanations and comparisons before training
+Record the candidate models, feature bundles, comparisons, budget grid, seeds, selection rules, and available resources in analysis_plan.json. Record directional predictions, comparison IDs, condition definitions, weakening patterns, and handling of insufficient support in explanation_plan.json. Preserve a dated log of prior knowledge and later exploratory changes. Fair evaluation alone is not the substantive contribution; the study must connect the comparisons to review investigation and information use [3].
+Explanation E1 Access to additional information
+If part of an apparent advantage comes from additional covariates or neighboring-review information, adding those inputs to the same MLP family should improve performance and reduce the gap to graph models. Compare D0 with B4a to add review metadata and entity aggregates together, then compare B4a with B5 to add static neighbor text summaries. Their common text encoder, hidden-layer structure, search effort, and selection criterion must match.
+Positive stepwise gains support an information-access explanation. Little improvement, a reversed effect, or wide intervals weaken or leave that explanation unresolved. The input dimensions and trainable parameter counts can still change; report them and use capacity sensitivity if making a strong information-only claim. A text-only model versus a graph model does not isolate information access.
+Explanation E2 Processing beyond static summaries
+If learned graph processing uses predictive signals beyond the registered static summaries, G1 or G2 should retain an advantage over both B5 and B6. Evaluate both graphs against each comparator separately and against the validation-selected nongraph alternatives. A remaining gap can reflect higher-order access, inductive bias, capacity, or optimization; it is not automatically a pure topology effect. Relation-specific parameter claims still require the within-HGT sharing control in Stage 8.
+The primary controlled prediction is that a graph model gains more from full relational context than a summary-based comparator does: the graph-minus-comparator gap under full access exceeds that under no relational access. Test this for G1 and G2 against B5 and B6 in Stage 12A, at every registered budget and for AP. A larger gap alone is insufficient to establish useful graph performance; also report the absolute gap under full and partial access. No monotonic ordering is imposed on the intermediate level. An opposite contrast weakens the prediction, while an interval spanning both directions leaves it unresolved.
+The natural-group prediction remains a separate secondary explanation test: the graph-versus-B5 and graph-versus-B6 gaps may be larger for authors with at least five other observed reviews than for authors with none. This is an association across different reviews, whereas Stage 12A changes available relational context for a fixed review cohort. Zero author context does not remove business context in the natural-group analysis.
+Explanation E3 Complementary ranking errors
+If the component models recover different positives, fusion should bring more positives into the selected queue than it removes, and should improve on a strong validation-selected standalone. Compare graph fusion F_G with nongraph fusion F_N using the same selection opportunities. Component quality also differs, so F_G minus F_N is not a percentage contribution of relational information. Low score correlation or a large fusion weight is insufficient evidence of useful complementarity.
+Evaluate E3 at every registered investigation budget without imposing a monotonic pattern. The explanations may coexist. Use an absolute Precision difference of 0.02 as a research reference, equivalent to two additional source-labeled positives per 100 reviews inspected. Also show 0.01 and 0.05 as descriptive sensitivity references. These are not industry standards, economic thresholds, or automatic equivalence-test margins.
+Finalize condition boundaries, the intermediate retention fraction, mask seeds, headline budgets, and computing-report boundaries after the data audit and resource check, before new comparative model performance. Register predictions, weakening patterns, and unsupported-cell handling. Retain every registered result, including outcomes that do not favor graphs. Later performance-motivated additions must be marked exploratory.
+Stage 3 Define partitions and information access
+Create a new, versioned 70 percent train, 15 percent validation, and 15 percent test stratified split of the verified positive and negative reviews in each dataset. Freeze split seeds before model training. Create the two additional splits required in Stage 12 with different registered split seeds. Split-generation seeds and optimization seeds are separate fields. Save membership lists, not just random seeds.
+Within a dataset and split, all models use the same eligible review IDs and label masks. Choose common exclusion rules before splitting; do not drop difficult examples separately for each model. Unlabeled context reviews have split=context and evaluation_eligible=false. They receive no supervised train, validation, or test assignment. Do not balance or oversample validation and test, or force equal dataset sizes.
+The main analysis is retrospective and transductive. The complete observed graph and unlabeled covariates, including test-review text and connections, may be visible. Training labels optimize models; validation labels select checkpoints and operating rules; test labels calculate final outcomes. This information boundary does not represent first-arrival, real-time, or unseen-entity deployment.
+Stage 12A uses the same retrospective population with a restricted graph and restricted derived context features. Test labels remain unavailable for all feature construction and training. Its intervention concerns access to links and the context they expose, conditional on a shared frozen text encoder and the same labeled training reviews. It does not simulate acquiring fewer training labels, a newly arriving review, or a new platform.
+Fit token-based vocabularies and IDF, scalers, imputers, dimensionality reduction, and supervised text encoders using the permitted training data only. Validation may select settings and checkpoints. Compute label-free graph aggregates on the registered full observed context frame. Identify these two populations separately in preprocessing_manifest.json.
+Use user and business IDs as link keys. Exclude numeric ID codes and trainable entity-ID embeddings from the main feature set. Predefine the handling of missing entity IDs and missing text in the common cohort. Missing dates only block analyses that require time, unless another source-quality rule applies.
+The main optimization seeds are 42, 43, 44, 45, and 46. Matching seed numbers pair run indices; they do not imply identical initial weights across architectures. Fit everything separately by dataset and split. Cross-dataset transfer of a trained model is outside the required experiment.
+Stage 4 Build common information bundles
+Code
+Content
+Required control
+T
+Review text and a shared frozen text embedding.
+Same encoder checkpoint for all embedding-based models in a dataset, split, and seed.
+R
+Review-level metadata, including rating when available.
+Same feature meanings across all three datasets.
+A
+Author and business counts, rating means, and sample standard deviations.
+Document permitted context frame, placement, target inclusion, and retention gating.
+P
+Static means of other reviews' text embeddings for the same author and business.
+Same P for B5 and B6; exclude target; separate author/business vectors; use only permitted links.
+E
+Observed author-review and review-business edges in both directions.
+No label-derived edges; retain or remove both directions of each incidence together.
+For each dataset, split, and optimization seed, train B2 on training labels, select its checkpoint by validation AP, freeze its encoder, and extract T for the registered context reviews. Reuse that exact T cache in D0, B4a, B4b, B5, B6, G1, and G2, including every Stage 12A retention condition. Register the model identifier, tokenizer, revision, maximum length, truncation, pooling method, and embedding dimension before full runs. Do not choose or refit the text encoder separately by retention condition.
+Define core R as the semantically comparable focal-review variables available across all three datasets, such as its own rating, text length, and own date-derived fields. Author or business counts, historical summaries, and account-level aggregates belong in A or a separately registered extension, even if a source stores them on a review row. This separation is necessary for the no-context condition. Record feature creation times and leakage checks. Snapshot totals, helpful votes, and account fields whose historical availability is unknown cannot enter a temporal diagnostic as if available at review time.
+For A, count all eligible context reviews for each entity and separately track the number with an observed rating. Compute rating moments from observed ratings. In the leave-one-out version, remove the target from the review count and remove its rating contribution only when that rating is observed. If no observed ratings remain, set the mean and SD to missing; if one remains, set sample SD to missing. Use training-fitted imputation and explicit missingness indicators. Guard against negative variance caused by numerical roundoff and check the formula against direct recomputation.
+For P, average the common frozen embeddings of other permitted context reviews for each author and business. Use a zero vector and a missing-neighbor indicator when no permitted neighbors exist. B5 and B6 receive identical P vectors as well as identical T, R, and A information. Static averages do not equalize every higher-order signal available to message passing; document the exact matched information. Stage 12A specifies the permitted frame after retention.
+The main A representation is review-conditioned leave-one-out. The target review's rating remains in R; its contribution is removed from the A vector directly attached to that review. Do not select the representation by test performance. Stage 7 separately compares the other two representations.
+In feature_manifest.json, record feature_name, source, dtype, dimension, fit_population, aggregation_population, target_included, time_availability, missing_rule, and uses_label_directly. Freeze a graph tensor specification covering every node type, feature location, neutral entity input, edge direction, self-loop, and readout. Appendix A identifies the unresolved engineering choices.
+Feature caches must include evaluation_regime, retention_id, and mask_id in their dependency keys. For Stage 12A, recompute all A and P inputs from retained incidence links and gate them by the target review's retained link. Do not reuse full-context degrees, aggregate values, original-degree indicators, or other source proxies in a restricted condition.
+Stage 5 Implement the registered model families
+ID
+Model
+Inputs
+Role
+B0
+Random ranking reference
+None
+Expected queue Precision equals prevalence.
+B1
+Word and character TF-IDF logistic model
+Raw text
+Sparse text comparator.
+B2
+Fine-tuned DeBERTa
+Raw text
+Strong text comparator and common encoder source.
+B3
+LightGBM metadata model
+R and A
+Metadata and entity-aggregate comparator.
+B4a
+MLP
+T, R, A
+Nongraph model with common covariates.
+B4b
+LightGBM
+T, R, A
+Alternative nongraph learner.
+B5
+MLP with static neighbor summaries
+T, R, A, P
+Comparator for incremental graph processing.
+B6
+LightGBM with static neighbor summaries
+T, R, A, P
+Strong tree comparator with exactly the B5 information bundle.
+G1
+Flat GraphSAGE
+T, R, A, E
+Relation-agnostic graph processing.
+G2
+HGT
+T, R, A, E
+Typed graph processing.
+D0
+Text embedding MLP diagnostic
+T
+Information-access control, outside the policy pool.
+D0, B4a, and B5 use the same MLP hidden-layer and activation structure, optimization search scope, and validation criterion. Only their registered input bundles differ. Report input dimensions and actual parameter counts. Do not compare D0 with whichever B4 learner happened to win when interpreting E1; the E1 sequence is specifically D0, B4a, and B5.
+B6 supplements B5 rather than replacing it. B4b and B6 use the same LightGBM search space, search effort, loss convention where supported, and validation criterion; their registered input bundles differ by P. B6 receives no graph messages or entity-ID embeddings. Record trainable model size using an appropriate tree measure as well as neural parameter counts, and do not impose meaningless cross-family parameter equality. Neighborhood aggregation followed by tree ensembles is an established comparator strategy [5].
+G1 and G2 use the same graph, available covariates, message-passing depth, and readout population. G1 ignores relation types for message passing; G2 uses the declared HGT types. Match active trainable parameter counts as closely as practical using a structural width-matching rule, never unused padding parameters or test performance. Document the mismatch and distinguish common frozen encoder parameters from trainable graph or head parameters.
+Select aliases independently within each dataset, split, and seed. B4 is whichever of B4a and B4b has higher validation AP. N is whichever of B4, B5, and B6 has higher validation AP. G is whichever of G1 and G2 has higher validation AP. Resolve ties with the registered model order. These are aliases, not additional fits. Report all underlying results, including unselected models. Stage 12A compares fixed model identities and does not reselect N or G across retention conditions.
+Equal neural parameter counts do not equalize expressiveness or optimization. G2 minus G1 cannot be interpreted as relation typing alone. Placement, pathway, and restricted-context variants are diagnostic models and do not enter the main operational policy pool. Full-context scores reused in Stage 12A retain their original main-model eligibility.
+Stage 6 Tune fairly and train the full run matrix
+After resolving the audit and configuration items, run an NYC seed-42 smoke test using train and validation only. This is an implementation and resource check. It does not assign NYC the role of a discovery study. Correct problems consistently across datasets, log the change, and freeze the protocol version before new test evaluation.
+Register all candidate configurations before the search. A maximum of 12 settings per fitted family is a proposed resource budget, to confirm after the audit and smoke test. Give the new nongraph comparators credible tuning effort.
+Separate hyperparameter selection from the five final optimization seeds. Fix whether search uses one tuning seed or an aggregate of registered tuning seeds, and apply that convention consistently. Lock selected settings before the final five-seed runs.
+Select checkpoints by validation AP. Specify maximum epochs, early-stopping patience, checkpoint tie handling, class weighting, optimizer, learning-rate schedule, and numeric precision in model_manifest.json.
+Compute class weights from verified train labels only. Keep unlabeled nodes out of supervised losses. Record any model family that does not support the same weighting convention.
+Fit every required model in every dataset. Report failed runs, including OOM and numerical failures. Do not present a success-only seed average as the registered five-seed result.
+Cache embeddings and scores within this new pipeline only when data, label masks, split, feature, graph, encoder, settings, and selection-rule hashes match. Recompute affected downstream artifacts when any dependency changes.
+Save code commit, dependency versions, hardware, seed, configuration, epochs, selected checkpoint, timings, peak memory, and trainable parameter counts. Read actual environment versions instead of filling them from an assumed setup. Record any nondeterministic operation and the measures used to limit it.
+Generate run_matrix.csv from every registered model, representation, pathway, dataset, split, optimization seed, retention condition, and mask. D0 requires 15 primary-split fits. Relative to version 1.0, B6 adds 15 primary-split and 18 additional-split fits. With the default retention design, Stage 12A adds 240 primary-split restricted-context fits and 72 additional-split no-context fits, for 345 additional model fits in total before tuning. Full-context endpoints reuse valid main runs, and shared B2 encoders are counted once. Recalculate these counts if audited defaults change; estimate resources from measured pilot runs.
+Stage 7 Separate placement from target exclusion
+For both G1 and G2, train the following three representations on the same primary split and all five seeds. RC-LOO is the main model already in Stage 5; SH-Full and RC-Full are additional diagnostics. Keep topology, other features, training settings, and checkpoint criteria fixed within each architecture.
+Variant
+Location of A
+Target included
+Comparison
+A SH-Full
+Shared author and business nodes
+Yes
+Shared aggregate representation.
+B RC-Full
+Copied to each review node
+Yes
+B minus A changes placement.
+C RC-LOO
+Attached to each review node
+No
+C minus B removes the direct target contribution.
+Neutralize the aggregate channels on shared entity nodes in B and C. Document the tensor layout and maintain comparable input dimensions and active parameterization where feasible. Verify that the complete entity aggregates in A equal the values copied to the corresponding reviews in B. Verify that B and C differ only in the registered direct aggregate contributions.
+Compute each contrast for AP and budget-specific Precision. Also compare G2 with G1 within each representation and calculate how that difference changes between A and C. The combined contrast is not an exclusion-only effect, and nonlinear performance differences are not causal contribution percentages.
+RC-LOO removes the target contribution from the aggregate directly attached to that review. The review node and its edges remain. Information can return through other reviews or messages, so this does not eliminate every indirect self-influence. Including a rating covariate in an aggregate is not itself label leakage. Save representation_checks.json and representation_contrasts.csv.
+Stage 8 Diagnose pathways and relation processing
+Required graph comparisons are G1 and G2 minus B5 and minus B6, with each comparator reported separately. Also report contrasts against N and the objective-specific best nongraph alternative. Connect these results to the unchanged D0/B4a/B5 sequence and the supplementary B6-minus-B4b information step. Neither a remaining gap nor a disappearing gap establishes a universal statement about graph learning.
+For each graph architecture, retrain an author-review-only variant and a review-business-only variant under the main RC-LOO representation, primary split, and all five seeds. Retain or remove both directions of a pathway together. Compare each with its full-pathway model using the same settings and validation checkpoint rule.
+This pathway ablation changes message routes while keeping its original input bundles fixed. If business aggregates remain in A after business edges are removed, business information remains available. It is not a source-removal experiment. The required Stage 12A experiment additionally gates and recomputes A and P using the retained links; report the two experiments separately.
+Additional controls tied to particular claims
+If claiming that relation-specific parameters matter, compare full HGT with HGT variants that share relation parameters on the same topology. Keep node-type handling, depth, inputs, and training procedure fixed. Record parameter-count changes and add a capacity sensitivity where needed. Register the exact sharing map before testing it.
+If claiming that alignment of actual connections matters, a degree-preserving typed edge-swap experiment may be added. Preserve the relevant user and business degrees and avoid label-guided swaps. Distinguish perturbing test connections of a fixed model from recomputing derived features and retraining on a changed graph. The former is distribution-shift sensitivity; the latter jointly changes structure and derived information.
+Log edges changed, feature recomputation, retraining, seeds, and the claim addressed. These controls become exploratory if added after inspecting the relevant new outcomes. Required pathway results go in pathway_scores.parquet and pathway_contrasts.csv; optional controls also use relation_sharing.csv or rewiring_manifest.json.
+Stage 9 Evaluate fusion and complementary discoveries
+Use two-model fusion. Let S_T be the B2 score, S_G the score of validation-AP-selected graph alias G, and S_N the score of validation-AP-selected nongraph alias N, whose candidates now include B6. Freeze component identities and checkpoints before choosing alpha. Use the same selection opportunities for F_G and F_N. This fusion analysis uses the full-context main regime; no restricted-context fusion is required by Stage 12A.
+The alpha grid contains 21 values from 0 to 1 in increments of 0.05. Apply the same grid, transformations, and objectives to F_G and F_N. Component identities are selected by validation AP; only alpha changes with the operating objective or budget. Do not silently reselect component identities at each budget.
+Score transformation and endpoints
+The primary transformation is the validation empirical CDF midrank. For any score, count validation scores below it, add half the number equal to it, and divide by the number of validation observations. Apply that frozen validation distribution to test scores. This is a scale alignment, not probability calibration. Include raw-score fusion as a sensitivity analysis; additional calibration methods are optional and require a separate specification.
+Use transformed scores only for interior weights. At alpha 0 or 1, return the relevant component's original raw scores and queue ordering. This ensures that the candidate family contains the exact standalone endpoints, since a step-function ECDF can introduce new test-score ties. Resolve interior fusion queue ties by the common stable review hash. Report ties at each budget boundary.
+Select alpha by validation AP for AP comparisons and by validation Precision at the exact target budget for budget comparisons. For ties, use validation AP, then proximity to a standalone endpoint, then ascending alpha. Apply this sequence only after the primary objective; the AP tie step is redundant when AP is already primary. Freeze the choice before test. Reusing validation for several selection steps must be disclosed.
+Measure queue turnover
+For each budget, record the overlap of B2 and G queues, reviews unique to each queue, and the source-labeled positives in each set. Produce the corresponding B2 and N comparison for the nongraph fusion.
+Compare each fusion queue with the appropriate strong validation-selected standalone queue. Count all entering and leaving reviews and, separately, entering and leaving positives.
+Verify that entering positives minus leaving positives equals the difference in true-positive counts at the same queue size.
+Report weight stability separately from discovery stability. Weight movement alone neither proves nor disproves a useful fusion gain.
+Save fusion_selection.csv, queue_overlap.csv, and queue_turnover.csv. A fusion coefficient is not a contribution share, a probability of fraud, or a measure of causal importance.
+Stage 10 Measure value at limited investigation budgets
+Use budget fractions 0.001, 0.005, 0.01, 0.02, 0.05, 0.10, and 0.20, corresponding to 0.1, 0.5, 1, 2, 5, 10, and 20 percent. For each evaluation population, n_eval is the number of eligible labeled reviews and k is the ceiling of the budget fraction times n_eval. Select exactly k reviews. Use the same rule for validation selection and final test evaluation.
+Sort queues by descending score, then a stable SHA256 hash of the dataset ID and review ID, then the review ID if hashes collide. Use an explicit encoding and delimiter in the configuration. Do not use Python's process-dependent built-in hash. Score ties in AP and ROC AUC retain their standard threshold-based treatment; the hash only determines fixed-size queues.
+Metric
+Definition and reporting rule
+TP and Precision
+TP is the source-labeled positive count in the queue. Precision is TP divided by k.
+Recall
+TP divided by the positive count in the evaluation population. Undefined when that count is zero.
+Lift
+Precision divided by evaluation prevalence. Undefined when prevalence is zero.
+Average precision
+Primary overall ranking measure. Use noninterpolated AP; do not substitute trapezoidal PR area.
+ROC AUC
+Secondary overall ranking measure, undefined when either class is absent.
+Additional discoveries
+TP for the first model minus TP for the comparator at the same k.
+Precision ceiling
+The smaller of k and the total positive count, divided by k.
+Report actual k as well as the budget percentage. Flag k below 50 as coarse_queue, keep the estimates and intervals visible, and restrict fine-grained superiority claims. Report the attainable Precision ceiling and Recall to identify saturation. Determine the headline budget subset from audit counts and label support before new model performance is inspected. Keep the complete budget grid in the outputs even when some cells are coarse or unsupported.
+Select policies using validation only
+The registered policy families are B1, B2, B3, B4, B5, B6, G1, G2, F_G, and F_N. B4 is the validation-AP alias in Stage 5. D0, placement diagnostics, pathway ablations, and restricted-context runs are outside this pool. Any later expansion requires a versioned analysis rather than silent candidate replacement.
+For AP, select the best standalone by validation AP from B1, B2, B3, B4, B5, B6, G1, and G2. For a budget comparison, select it by validation Precision at that budget. The best nongraph standalone is selected from B1, B2, B3, B4, B5, and B6 using the matching objective. These comparators differ from AP-selected N used to form F_N. For the managerial policy comparison, select the best graph-containing policy from G1, G2, and F_G_active and the best nongraph policy from B1, B2, B3, B4, B5, B6, and F_N, on the same validation objective. Freeze both before test.
+F_G_active is a selection-only variant for this graph-policy comparison: choose alpha from 0 through 0.95 on the registered grid, using the same validation objective and Stage 9 tie rules. Its graph coefficient must be positive. The alpha-1 endpoint is exactly B2 and cannot count as active graph use. Preserve the ordinary F_G selection over all 21 weights for the main fusion and policy analyses. Save the active variant under a distinct selection ID; it requires no additional model training and takes the F_G position in the stable tie order.
+A budget-specific policy maximizes validation Precision at its budget. A fixed policy chooses one standalone, or one fusion family and one alpha, by mean validation Lift over 0.5, 1, 2, and 5 percent. Enumerate the alpha grid directly for this fixed-policy objective rather than borrowing an alpha selected at another budget. If the default fixed-policy range lacks adequate support, amend it using the audit counts and freeze the range before performance evaluation.
+Use validation AP followed by the registered candidate order to break policy ties; apply Stage 9 alpha handling within fusion. The proposed stable order is B1, B2, B3, B4, B5, B6, G1, G2, F_G, F_N. This order is a deterministic convention, not a complexity ranking. Save the selected rule per dataset, split, seed, objective, and budget. Test oracles are descriptive and cannot determine recommendations.
+Register the main effect contrasts
+Contrast ID
+First result minus comparator
+INFO_RA
+B4a minus D0.
+INFO_P
+B5 minus B4a.
+GRAPH_G1_B5 and GRAPH_G2_B5
+Each graph minus B5; also report each versus N and the objective-specific best nongraph standalone.
+ARCH
+G2 minus G1 under the same representation.
+FUSION_STANDALONE
+F_G minus the objective-specific validation-best standalone.
+FUSION_CONTROL
+F_G minus F_N under matched selection opportunities.
+POLICY_SWITCH
+Budget-specific policy minus the single fixed policy.
+INFO_P_TREE
+B6 minus B4b; supplementary information-step comparison within LightGBM.
+GRAPH_G1_B6 and GRAPH_G2_B6
+Each graph minus B6 on the same evaluation reviews.
+GRAPH_POLICY_PREMIUM
+Validation-selected graph-containing policy minus validation-selected nongraph policy, including F_N.
+Placement, pathway, natural-group, and controlled-retention contrasts have distinct IDs. Report all four graph-versus-summary contrasts even when an architecture or comparator is not selected into an alias. The policy premium combines candidate selection with fitted performance; it does not isolate a graph-processing mechanism. Stage 12A defines the controlled difference-in-differences contrasts.
+Report practical benefit and computation
+Translate Precision differences into additional source-labeled positives at the actual queue size. Reviews inspected per positive may be shown as k divided by TP, with NA when TP is zero. A random-inspection workload benchmark uses TP divided by prevalence; it is not a measured productivity gain. Do not calculate monetary savings or ROI without investigation-time and cost data.
+Measure preprocessing, text-encoder training and encoding, context-summary construction/update, graph construction/update, scorer training, inference, and peak CPU/GPU memory on documented hardware. State batch size, timing boundaries, and sample size. Separate candidate-search costs from selected-model fitting and repeated scoring. Shared costs cancel only when both policies require them; omit zero-weight scoring components while retaining dependencies needed for embeddings. For update timing use the same preregistered covariate-only update batch and rule, without updating labels or retuning; if a comparable update cannot be measured, record NA and the reason. Report computation at every retention level in compute_costs.csv with regime and mask keys.
+Graph consideration requires examining both absolute additional yield against strong nongraph options and resource requirements. A positive context interaction by itself is insufficient if the graph still performs worse at every level. Describe yield-resource tradeoffs without collapsing them into a monetary score. The study does not measure human investigation time, engineering maintenance, downstream harm avoided, or adjudicated fraud value, so it cannot estimate ROI, break-even adoption, or a universally optimal deployment choice.
+Produce graph_value_assessment.csv with one row per registered dataset, budget, and analysis scope. Show actual queue size, extra source-labeled positives, paired Precision differences and all sensitivity intervals, comparator identity, support and saturation flags, and additional measured time and memory. Include the full-context graph-policy premium and the controlled model contrasts, clearly separated. Report whether evidence favors a graph option, favors the comparator, remains uncertain, or lacks support; do not label an interval containing zero as equivalence. The 0.01, 0.02, and 0.05 references describe effect size rather than adoption cutoffs.
+Stage 11 Quantify uncertainty and selection stability
+Report five-seed means and sample SDs as optimization variability. For sampling sensitivity, calculate paired model differences on the same resampled reviews. Do not judge a difference only from the overlap of separate model intervals, average model scores into a new ensemble, or treat five seeds as five datasets.
+Scheme
+Resampling weights
+Interpretation
+User cluster
+Sample the observed users with replacement and assign each review its user multiplicity.
+Sensitivity to clustering by user.
+Business cluster
+Sample the observed businesses with replacement and assign each review its business multiplicity.
+Sensitivity to clustering by business.
+Crossed reweighting
+Sample user and business multiplicities independently and multiply them for each review.
+Additional sensitivity to crossed dependence.
+For each dataset and split, generate 2,000 replicates per scheme from the labeled test population. Reuse each replicate's review weights across models, optimization seeds, budgets, natural groups, and Stage 12A retention levels and masks. Recalculate weighted n_eval and k. Integer weights mean duplicated reviews; count only copies fitting at the queue boundary. Verify against explicit duplication on a fixture. Resampling reweights frozen scores and never reconstructs or retrains the graph.
+In each replicate, compute paired contrasts for each registered optimization seed, then average. For the partial-retention condition, first average the contrast across the three fixed mask replicates within an optimization seed, then average across optimization seeds. Primary sampling-sensitivity intervals do not resample either seeds or masks. Report seed and mask variability separately and the valid replicate count. Full-context and zero-context endpoints are evaluated once per model and optimization seed, not duplicated as independent runs for each mask.
+When no positives occur, set AP, Recall, and Lift to NA; when either class is missing, set AUC to NA. TP and Precision remain defined if k is positive. If total weight is zero, all metrics are NA. Record invalid-replicate rates and do not silently redraw until 2,000 valid results are obtained.
+Present all three sensitivity intervals with their scheme labels. Agreement between separate user and business intervals is not joint correction. Crossed reweighting has supporting theory for multi-factor means [4], but applying it to AP and extreme top-k statistics does not establish exact coverage under arbitrary graph dependence. Fixed-score resampling also excludes uncertainty from collecting a new graph and retraining every model.
+Separately assess validation selection stability with 200 replicates per registered cluster scheme. Hold trained candidate checkpoints fixed, rebuild weighted validation ECDFs, and repeat the relevant alias, alpha, and policy selection steps in the same order. Report selection frequencies and alpha distributions. This diagnoses selection sensitivity among already fitted candidates; it does not capture the entire training and tuning process.
+Intervals across budgets are pointwise. They are not a simultaneous 95 percent guarantee over all models and conditions. Emphasize registered contrasts and effect sizes. An interval containing zero leaves the direction uncertain; it does not establish equivalence. If formal hypothesis tests or familywise claims are needed, specify an appropriate dependence-aware multiplicity procedure separately before making those claims.
+Stage 12 Test conditions and consistency across datasets
+Use the same context definitions within each dataset
+The primary condition is the number of other observed reviews by the same author, excluding the target review. Proposed groups are zero, one through four, and five or more. The secondary condition is the number of other reviews for the same business, with proposed groups zero, one through nineteen, and twenty or more. Count context within the same full observed frame available to the main models. These are retrospective context counts, not necessarily historical activity before a review was posted.
+Inspect group sizes and positive and negative counts in the data audit. Finalize common cutoffs before new model performance. Do not substitute dataset-specific quantiles under common group labels or add the full author-by-business cross-classification by default. The proposed small-group flag is fewer than 100 evaluation reviews or fewer than 20 reviews in either class. This marks limited support; it does not guarantee power for groups that exceed the threshold.
+For each graph, calculate its B5-relative and B6-relative gap in every supported natural group. The registered natural-group contrast is the gap in the five-or-more author group minus the gap in the zero group, calculated within the same bootstrap replicate. Keep this secondary observational condition test separate from the primary controlled context contrast in Stage 12A. A significant result in one group and a nonsignificant result in another does not itself establish an interaction.
+Separate operational queues from within-group diagnostics
+For operational outcomes, retain the single full-population top-k queue. Within each group, report the selected count, TP, Recall relative to that group's positives, and additional TP when the model changes. These contributions describe how the actual registered queue is allocated.
+For the condition diagnostic, rank within each group and apply the same budget fraction to that group, then calculate Precision differences and AP differences. Use these within-group gaps for the secondary natural-group gap-change comparison. This diagnostic corresponds to a different allocation assumption from the single global queue. Keep analysis_scope values global_queue and within_group_queue distinct in output files, and report group prevalence.
+Do not retrain or reselect models by condition group. Keep frozen model and operating-rule identities from full validation. In each resample, recompute the group denominator and queue size using the same full-population cluster weights. Leave unsupported and undefined cells visible with support_limited or NA; do not merge groups after seeing performance. The k-below-50 flag also applies within groups.
+Natural context groups can differ in text, prevalence, and sample composition. Their contrasts are conditional associations. Stage 12A is now required to test the effect of making less link-mediated context available to the same reviews under a fixed algorithmic protocol. Even that controlled computational result does not identify why consumers or manipulators behave as they do, or the effects of a real platform policy.
+Compare explanations across the three datasets
+Align results by contrast_id, condition_id, analysis_scope, metric, and budget. Present dataset-specific estimates, intervals, support, and agreement with the predicted pattern side by side. Do not pool raw data, test scores, or bootstrap draws, or replace these results with a sample-size-weighted headline average. Absolute AP or Precision differences across datasets can reflect prevalence and sampling differences.
+Classify each explanation's evidence as a supporting pattern, an opposing pattern, uncertain, or support limited, with the underlying estimates visible. Common directions with wide intervals remain uncertain. If results differ, examine the registered conditions; explanations introduced after seeing those differences are exploratory. Three dataset-level points do not support a regression claiming that a graph statistic causes model value.
+The scope is consistency across these Yelp settings under dataset-specific retraining. Audit actual overlap before describing independent replication. This is not external validation on a different platform, transfer of one fitted model to another dataset, or a test of contemporary platform performance.
+Required additional splits
+For each dataset, retrain D0, B4a, B4b, B5, B6, B2, G1, and G2 on two additional registered splits using optimization seeds 42, 43, and 44. Refit split-dependent preprocessing and the common encoder, then repeat B4, N, G, and fusion selection with that split's validation data. Also fit the no-context endpoints for B5, B6, G1, and G2; reuse their full-context runs to repeat the primary Stage 12A full-minus-none gap contrast. Partial-mask repetitions are required on the primary split only unless a further analysis is registered.
+The additional-split subset supports its declared comparisons. A best-standalone or policy claim on those splits must either fit the complete relevant candidate pool or explicitly label a reduced-pool sensitivity. Do not reuse a primary-split winner or label a reduced-pool winner as best across the full registered pool.
+Optional analyses needed for broader claims
+A temporal diagnostic is required for an earlier-information claim. Define chronological train, validation, and test boundaries from date and class support before performance evaluation; keep identical timestamps together. Train on past information only. For each evaluation review, expose only its own available covariates and strictly earlier context. Register whether earlier validation or test reviews may become later context, and never use their labels for later training in this diagnostic.
+Do not carry full-frame aggregates or snapshot-only fields into temporal features. If label adjudication times are unavailable, describe the analysis as predicting snapshot labels from earlier covariates; historical label availability remains unverified. A time split does not make old data current. User-group splits, duplicate-text-group splits, and cross-dataset transfer require separate registered specifications if their corresponding claims are pursued.
+Stage 12A Required controlled context availability experiment
+Purpose and population
+Estimate whether the incremental advantage of learned graph processing changes when relational context is made available to the same reviews. Keep all eligible training, validation, and test review IDs, their label masks, own text T, and focal-review metadata R fixed within a dataset and split. Keep reliable unlabeled context review nodes as well. Only permitted review-entity incidences and the context inputs derived from them change. Use evaluation_regime=controlled_retention, distinct from the natural-group analysis.
+This experiment manipulates link-mediated information access, including connectivity and derived summaries. It is not a pure manipulation of review count with topology held constant, nor a test of chronological information arrival. The full-context endpoint equals the primary RC-LOO experiment. The zero-context endpoint exposes no author or business context to an individual review through either edges or derived inputs. All review nodes still possess their own T and R.
+Registered retention levels and masks
+ID
+Link retention
+Required interpretation
+C0
+0 percent
+Remove every author-review and review-business incidence in both directions. Use neutral author/business context features.
+CP
+25 percent proposed default
+Independently retain incidences using a fixed label-free hash. Use three registered masks. Actual neighbor counts vary by review.
+CFULL
+100 percent
+Use the original registered full observed graph and RC-LOO features. Reuse verified main-model artifacts.
+An incidence is one observed review-to-author or review-to-business association; its forward and reverse edges are one indivisible unit. For each incidence, compute a SHA256-derived value in [0,1) from the dataset ID, split ID, mask seed, pathway type, review ID, and entity ID using a documented encoding. Retain it when the value is below p. The proposed mask seeds are 260101, 260102, and 260103, separate from optimization seeds. Do not condition retention on labels, scores, or model errors, enforce minimum degree after sampling, or choose a favorable mask.
+C0, CP, and CFULL form nested retained-edge sets within each mask. The 25 percent default denotes incidence retention, not a promise that each review keeps 25 percent of its neighbors: both the focal and neighboring incidences must be visible for a shared-entity connection. Audit retained degrees, isolated-review shares, and realized author/business context counts. Confirm or revise the common intermediate fraction and mask seeds from this structural audit and resources before comparative performance. Keep both zero and full endpoints. If CP is uninformative because almost all reviews lose context, revise it before model results, not afterward.
+Recompute every route to relational context
+For a review r and entity e, expose that entity's A and P inputs to r only when the incidence (r,e) is retained. When it is retained, use only other reviews whose incidence with e is also retained; exclude r itself. Count all such reviews, track observed-rating counts separately, compute rating moments under Stage 4, and average their T embeddings for P. When (r,e) is absent, set the accessible count to zero, rating moments to missing, P to a zero vector, and the registered no-access/no-neighbor indicators. An original association must not authorize a direct lookup after it has been masked.
+Apply this rule to every review node, including nodes used as context, and both entity types. Use only retained edges for graph propagation. Shared entity nodes use the same registered neutral inputs as in the main RC-LOO representation; no original entity totals or learned identity embeddings may remain. Node type can be known, but original degrees, hidden entity aggregates, cached full-context P, and account-history proxies cannot enter the restricted models. An allowed alternate path through retained edges can still carry information; it belongs to the specified retained graph.
+Refit condition-dependent imputers and scalers using only the permitted training-review feature rows for that condition. Preserve the feature schema across levels: for an entirely missing training column, use a registered constant fill of zero with its missingness indicator rather than dropping it; handle zero variance explicitly. Reuse unchanged train-fitted T and R transforms when hashes match. Never fit transforms on validation/test rows. Keep the supervised text encoder fixed within each split and optimization seed: the intervention targets graph-stage context, not text-model training data. Save edge and feature hashes for every level and mask.
+Fit models under the same information boundary
+Fit B5, B6, G1, and G2 at every level on the primary split of all three datasets using optimization seeds 42 through 46. At CP, cross all five optimization seeds with the three fixed masks. Within a mask, every model and optimization seed receives exactly the same retained incidences. B5 and B6 receive identical T/R/A/P; graph models receive the same T/R/A and retained E. They do not receive a hidden full-context feature cache.
+For the primary controlled comparison, freeze each family's full-context hyperparameters and graph tensor specification across retention levels. Refit model weights and condition-dependent preprocessing at each restricted level, select checkpoints by that level's validation AP, and keep training labels and class-weight formulas fixed. CFULL reuses the main run if every dependency matches. This estimates the performance response under a fixed training procedure. A claim about the best attainable model separately at each retention level would require an additional, equally budgeted, preregistered retuning analysis.
+The graph implementations must support zero incoming messages without injecting dummy neighbors. Register a root/self-feature update and readout that operate at C0 and use that same architecture at all levels, including the main model. Review predictions must remain finite. Do not replace a failed zero-edge graph model by an MLP under the graph model's ID. Report allocated parameters and which message parameters receive no gradient at C0; that inactivity is part of the intervention.
+On the two additional splits, repeat C0 and CFULL with seeds 42 through 44 for all four families. Required core counts are 240 new restricted-context fits on the primary splits and 72 new C0 fits on the additional splits. These are model fits, not independent datasets. CP adds 180 fits and primary C0 adds 60; CFULL endpoints are already in the main run matrix. A resource problem requires a documented revision before outcomes, not post hoc dropping of difficult datasets or masks.
+Primary contrasts and interpretation
+For graph g in {G1,G2}, comparator c in {B5,B6}, metric M, and level L, define Gap(g,c,L) = M(g,L) - M(c,L). The primary controlled contrast is CTX_FULL_NONE = Gap(g,c,CFULL) - Gap(g,c,C0). Report all four graph/comparator combinations for AP and Precision at every registered budget. Report the absolute Gap at each level and the corresponding extra TP at the common k. CTX_PARTIAL_NONE and CTX_FULL_PARTIAL are secondary contrasts and impose no monotonic prediction.
+A positive CTX_FULL_NONE means this graph family benefits more than this comparator from access to relational context under the registered training procedure. It does not prove a useful graph advantage at CFULL, a pure topology mechanism, or a financial return. For CP, compare every graph and comparator within the same mask and optimization seed. Average contrast values across masks rather than averaging scores into an unregistered ensemble. Use the same Stage 11 resampling weights across all levels to estimate the difference of differences.
+Report mask-specific effects, their mean, and mask variability separately from optimization-seed variability. Record actual accessible neighbor counts and saturation/support flags. Sparse-context and small-queue cells remain visible. Natural-group membership is defined from the original audited frame for descriptive cross-reference only; do not regroup the same review after masking or use hidden original context counts as inputs. No model or comparator is chosen after observing test outcomes.
+Controlled-retention checks and outputs
+Require exact equality of review cohorts and label masks across levels. Verify CFULL edges and T/R/A/P against the corresponding main inputs. Verify C0 has zero relational incidences, zero accessible entity counts, no nonneutral P, no hidden-context fields, and a functioning root-feature readout. Check that CP is label-blind and reproducible and that reverse edges are paired. On small fixtures, change covariates reachable only through removed links while holding training labels and permitted focal inputs fixed; the focal restricted-context inputs must not change.
+Save context_plan.json, context_mask_manifest.json, retained_incidences.parquet, context_access_profile.csv, context_checks.json, context_scores.parquet, context_contrasts.csv, and context_costs.csv. The contracts in Appendix C specify keys. Restricted-context models remain outside the main policy pool, so their mechanism evidence and the full-context operational policy comparison must be reported separately.
+Stage 13 Save reproducible results and enforce checks
+Generate metrics, tables, and figures from saved review scores and manifests. Do not maintain primary results by manually copying values into spreadsheets. Every dataset-level artifact carries dataset_id; every trained artifact also carries data_version, split_id, seed, run_id, and relevant configuration hashes. A combined results file is a storage format, not a pooled evaluation.
+Keep labels in a separate registry or a clearly isolated evaluation join. They must not enter feature creation. Use Parquet for large score and bootstrap files and CSV or JSON for compact manifests and summaries. Preserve the original review keys internally; any shared release must follow the source data terms.
+Appendix C defines artifact contracts. Appendix B includes checks for label masks, feature provenance, leave-one-out moments, B5/B6 input equality, retention gating, fusion endpoints, exact queue size, turnover, and weighted bootstrap boundaries. A failed correctness check fails its stage; a model's failure to improve is a valid research outcome.
+Stage 14 Produce tables and figures that answer the question
+Use separate panels for the three datasets in every main result. Keep effect estimates, comparison definitions, support flags, and uncertainty visible. Report all registered seeds and budgets in the full output, including unfavorable and inconclusive results. Do not draw hypothetical performance curves in the results report.
+Table
+Required content
+1 Data and labels
+Observation dates, context graph size, P/N/U counts, labeled cohorts, split counts, prevalence, context distributions, and overlap.
+2 Information access
+T/R/A/P/E access, including B5/B6 equality; encoder, model size, permitted frame, retention, target inclusion, selection, and tuning effort.
+3 Main comparisons
+All base-model results, AP mean and seed SD, budget outcomes, and the registered paired contrasts.
+4 Explanations and conditions
+Information steps, representation/pathway controls, natural groups, and controlled-retention absolute gaps and difference-of-differences.
+5 Operational value
+Frozen policies including nongraph fusion, actual k, TP, Precision, graph-policy premium, queue turnover, and measured resource tradeoffs.
+6 Stability and scope
+Additional splits, validation selection, optimization and mask variability, computational costs, and explanation-level evidence across datasets.
+7 Conditions for considering graphs
+Dataset/budget/context scope, extra discoveries and uncertainty against strong nongraph comparators, additional time/memory, support, and unresolved adoption costs.
+Figure
+Required display
+1 Evaluation flow
+Data audit, feature access, training, validation selection, and final evaluation with the label boundaries shown.
+2 Paired effects
+AP differences for registered comparisons, with dataset and interval scheme identified.
+3 Value by budget
+Separate panels for Precision and additional TP; label actual queue sizes and support.
+4 Conditions
+Separate panels for natural-group gaps and controlled-retention gaps versus B5 and B6; include direct gap-change contrasts.
+5 Yield and computation
+Extra discoveries versus measured incremental inference/training cost, with dataset, budget, comparator, and scope identified; no monetary ROI axis.
+Interpret estimates as additional source-labeled suspicious reviews at a stated investigation capacity. Distinguish access to information, learned processing, and fusion complementarity. Present the absolute graph advantage and the change in that advantage under controlled retention. A theoretical contribution needs discriminating predictions and supporting evidence; standard controls, repeated performance tables, or a winning graph model alone are insufficient. State that computational intervention identifies effects within this pipeline and does not explain consumer behavior or real-world adoption economics.
+The completed handoff from implementation should include the code and environment lock, all manifests, the run matrix and failure log, predictions, metrics and intervals, generated tables and figures, and an explanation-by-dataset evidence summary. The report should identify what is supported, what remains uncertain, and which broader claims were not tested.
+Appendix A Configuration decisions before full training
+Use the following status meanings in decision_log.csv. LOCKED identifies a research rule in this protocol. CONFIRM_DEFAULT identifies a proposed value that the team will retain or revise before new performance evaluation. RESOLVE identifies missing source facts or engineering details. A full-training command must fail validation if any required CONFIRM_DEFAULT or RESOLVE item remains unresolved. Ordinary coding choices that do not change a comparison can be documented by the implementer.
+Status
+Item
+Required action
+LOCKED
+Dataset separation and label masks
+Keep all three datasets separate; unknown labels never enter supervised loss or evaluation.
+LOCKED
+Main evaluation frame
+Retrospective transductive context; train labels for fitting, validation for selection, test for evaluation.
+LOCKED
+Model families and information controls
+Keep D0/B4a/B5 unchanged; add B6 with identical B5 information; update N, fusion, policy pools, and split sensitivity.
+LOCKED
+Main split ratio and optimization seeds
+70/15/15 within verified labels; optimization seeds 42 through 46.
+LOCKED
+Budgets and fusion grid
+Seven stated budget fractions; alpha 0 through 1 by 0.05; native endpoints.
+LOCKED
+Required controls and split sensitivity
+Retain representation/pathway controls and two extra splits; require Stage 12A primary levels and extra-split C0/CFULL endpoints.
+CONFIRMDEFAULT
+Tuning effort
+Proposed maximum 12 settings per fitted family; confirm the search-seed convention and comparable effort.
+CONFIRMDEFAULT
+Context groups
+Author 0, 1 to 4, 5 or more; business 0, 1 to 19, 20 or more. Review support before model performance.
+CONFIRMDEFAULT
+Support and fixed-policy budgets
+Proposed group minimum 100 reviews and 20 per class; k below 50 flag; fixed-policy range 0.5, 1, 2, 5 percent.
+RESOLVE
+Source schema and label mapping
+Supply actual files, source documents, join keys, mapping evidence, exclusions, missing-field rules, and overlap audit.
+RESOLVE
+Model and graph tensor specification
+Specify typed inputs, neutral entity channels, gated A/P, a zero-edge-capable root update, readout, capacity matching, and search spaces.
+RESOLVE
+Text encoder and preprocessing
+Record model revision, tokenizer, pooling, length, imputation, scaling, any dimension reduction, and fit populations.
+RESOLVE
+Training and reproducibility settings
+Record split seeds, tuning seeds, optimizer, loss, class-weight formula, stopping, batch strategy, hardware, and environment.
+LOCKED
+Controlled context experiment
+Same review cohort and label masks; remove incidence pairs; gate and recompute all derived context; include B5, B6, G1, G2.
+CONFIRMDEFAULT
+Retention levels and mask seeds
+Keep C0/CFULL; confirm common CP fraction 0.25 and mask seeds 260101-260103 using structural support and resources before performance.
+LOCKED
+Controlled comparison fitting
+Primary comparison freezes full-context hyperparameters across levels; refit weights and permitted preprocessing, with corresponding validation-AP checkpointing.
+RESOLVE
+Computing measurement plan
+Register hardware, preprocessing/update/inference boundaries, batch sizes, measured operations, and unavailable adoption costs.
+Implementation conventions introduced in this handoff
+Version 1.1 preserves the original label, split, queue, fusion-endpoint, and bootstrap rules. It adds B6 throughout the registered candidate logic, required link-retention controls in Stage 12A, and a decision-oriented yield/resource report. Record the revision date, prior results already known, and every subsequent departure. New partitions do not erase prior familiarity with the datasets.
+The graph tensor specification is especially important. For each representation, list exactly which T, R, and A channels are present on review, user, and business nodes, and which are neutralized. Define how review text is propagated, how different input dimensions are projected, and whether self-loops or residual connections are used. Keep nuisance choices fixed across the comparisons that require them. Entity-ID embeddings and label-derived features remain excluded.
+Do not resolve an infeasible model by silently dropping edges, subsampling a different graph for one architecture, changing the cohort, or substituting a simpler model under the same ID. Report the memory or runtime problem and propose a common, versioned remedy. Once the team resolves the data and design decisions, full runs can proceed without repeated approval for routine implementation steps.
+Appendix B Implementation order and correctness checks
+Phase 1 Data audit and executable specification
+Create a version-controlled project with separate modules for ingestion, label mapping, features, graph construction, models, selection, evaluation, resampling, and reporting.
+Implement the three dataset adapters and produce the Stage 1 outputs. Keep source files read-only. Expose unresolved mappings as errors rather than inferred defaults.
+Create analysis_plan.json, explanation_plan.json, context_plan.json, decision_log.csv, model_manifest.json, and a complete run_matrix.csv. Include B6 and all context-level/mask/split fits. Mark required unresolved decisions explicitly.
+Return an audit report covering P/N/U counts, overlap, missing variables, natural-group support, realized retained-context counts under proposed masks, and execution resources. Confirm defaults without selecting favorable model outcomes. Do not launch full GPU training during this phase.
+Phase 2 Core pipeline and smoke test
+Resolve required configuration items, freeze cohort and split manifests, and implement common preprocessing and information bundles.
+Implement metric and selection functions independently of model training. Validate them on small constructed examples with known answers.
+Implement B2 and common embeddings, B6 with the B5 information bundle, all main models, and the gated-retention feature builder. Verify CFULL equality and C0 behavior before comparing performance. Use the same tensor specification across full and restricted graph runs.
+Run the NYC seed-42 train/validation smoke test, capture memory and timing, and resolve implementation defects. Hash the finalized protocol, configuration, and candidate registry before new test evaluation.
+Phase 3 Registered experiments and reporting
+Run the complete main, representation, pathway, and Stage 12A matrix across all three datasets. Record failures explicitly. Reuse CFULL artifacts only on exact dependency matches; never relabel a restricted run as the main model.
+Freeze validation-selected checkpoints, aliases, fusion weights, best comparators, and policies. Generate and evaluate test scores under those frozen selections.
+Run paired sampling sensitivity, natural-group and controlled gap-change contrasts, additional-split endpoint analyses, and registered optional diagnostics. Generate the yield/resource assessment and all tables from saved artifacts.
+Return the full registered result set, code revision, environment lock, run completeness summary, failure log, and any departures from the protocol.
+Module boundaries
+Keep raw label ingestion and evaluation-label joins outside the feature module. Split generation exports immutable masks. Model training consumes only train labels and uses validation solely for selection. A selection module exports frozen selection records; the test evaluator consumes those records without an optimization step. The reporting module reads saved result files and does not choose new policies.
+Provide separate entry points for audit, configuration validation, preparation, context masking, training, selection, evaluation, resampling, and reporting. Audit must run before model implementation. Expensive stages must resume from valid manifests and fail on stale dependencies, including incorrect retention or mask hashes.
+Required synthetic and invariant checks
+Check
+Pass condition
+Label mapping and joins
+Unknown and conflicting labels remain excluded; one canonical review maps to one label state; duplicate keys are reported.
+Split masks
+Train, validation, and test label masks are disjoint; their union equals the eligible labeled cohort; context rows are in none.
+Feature provenance
+Transform fit IDs are train-only; shared bundles have matching hashes and embedding-based models use the same T cache; features contain no test labels.
+Leave-one-out aggregates
+Direct recomputation matches optimized moments for zero, one, and several neighbors, including missing ratings and duplicate values.
+Neighbor summaries
+The target review is excluded; author and business vectors match direct means; empty neighborhoods return the registered neutral value and indicator.
+Representation controls
+SH-Full values match copied RC-Full aggregates; RC-Full and RC-LOO differ only in the declared aggregate contribution; topology is identical.
+Queue construction
+Exactly k review IDs are selected; all models share the same evaluation IDs; ties are reproducible across processes.
+Metric calculations
+Hand-computed fixtures verify Precision, Recall, Lift, AP, and undefined-class handling; AP is not PR trapezoidal area.
+Fusion endpoints
+Alpha 0 and alpha 1 reproduce raw component scores, AP, ordering, and queues exactly, including ECDF-induced ties.
+Queue turnover
+Entering positives minus leaving positives equals the TP contrast at the same k.
+Weighted resampling
+Integer-weight evaluation matches explicit row duplication, including ties, a partially used boundary row, and zero-weight populations.
+Conditions and timing
+Condition counts exclude the target and do not use performance; optional temporal features contain only strictly earlier context.
+B5 and B6 information match
+Identical raw T/R/A/P and review IDs within each run condition; learner-specific scaling does not change available information.
+Retention endpoints and nesting
+CFULL matches main inputs; C0 has no relational access; incidence pairs and nested masks are exact; no mask uses labels.
+Hidden-context exclusion
+Masked target incidences block aggregate lookup; hidden counts/P are absent; perturbations outside permitted context cannot change restricted focal inputs.
+Zero-edge graph behavior
+Both graph architectures predict finite scores from own features under the same registered root update used at CFULL.
+Controlled paired contrasts
+Identical review/label populations across levels; same bootstrap weights; mask contrasts averaged without score ensembling or endpoint duplication.
+Candidate registry
+B6 appears in N, standalone and policy selectors, F_N dependencies, stable tie order, and additional-split runs.
+Active graph policy
+F_G_active has alpha below one and a separate selection ID; ordinary F_G keeps both exact standalone endpoints.
+Also assert finite prediction scores, TP no greater than either k or the positive count, and Precision and Recall within zero and one when defined. Validate that every selection record points to permitted validation rows and every comparison has matching dataset, split, seed, cohort, and metric definitions. These checks validate the implementation, not the study's substantive hypothesis.
+Appendix C Artifact contracts
+Use dataset_id in every dataset-level record and data_version, protocol_version, split_id, seed, and run_id where relevant. Add evaluation_regime, retention_id, retention_fraction, and mask_id to restricted-context artifacts. Keep mask_seed separate from optimization_seed. Full/zero endpoints use mask_id=deterministic and are not duplicated across mask seeds. Review keys are dataset_id plus review_id, with split_id for partitions. Never overwrite a different configuration under the same run_id.
+Audit and configuration files
+File
+Minimum content
+data_manifest.json
+Source files, provenance, checksums, acquisition dates if known, and source schema versions.
+label_audit.csv
+Raw label values, verified meanings, join counts, conflicts, P/N/U totals, and mapping evidence.
+review_registry.parquet
+Review ID, user ID, business ID, date, raw label, label state, eligibility, exclusion reason, and source file key.
+split_manifest.parquet
+Dataset and data version, split ID, review ID, split, label state, user ID, business ID, and evaluation eligibility.
+dataset_profile.csv
+Metric name, context frame, value, definition, and support counts.
+overlap_audit.csv
+Dataset pair, entity type, comparison method, resolvability, overlap counts, denominators, and limitations.
+exclusion_log.csv
+Excluded review or source key, rule, reason, affected cohort, and stage.
+decision_log.csv
+Decision ID, status, current value, evidence, responsible reviewer, resolution date, and protocol version.
+context_plan.json
+Registered levels, incidence unit, hash encoding, mask seeds, feature gating, frozen fitting rule, model subset, contrasts, support checks, and confirmation date.
+context_mask_manifest.json
+Dataset/split, mask seed/ID, retention p, edge hash, original/retained incidence counts by pathway, implementation hash, and label-blindness checks.
+retained_incidences.parquet
+Dataset/split/level/mask, review ID, entity ID/type, hash value, retained status, and original incidence key; pair directions from one record.
+context_access_profile.csv
+Realized accessible author/business counts, isolated share, cohort/support counts, and definitions by level/mask.
+analysis_plan.json defines the scope, splits, models, budgets, headline comparisons, tie rules, and freeze time. explanation_plan.json defines explanation_id, expected pattern, contrast_id, condition definition, metric, weakening pattern, and support rule. cohort_manifest.json, preprocessing_manifest.json, feature_manifest.json, and model_manifest.json provide the corresponding reproducible specifications. Record exploratory changes with their timestamp, reason, and whether relevant results were already observed.
+Runs and scores
+File
+Minimum content
+run_matrix.csv
+Every required or optional run key, dependency keys, required status, estimated resources, and completion status.
+run_registry.csv
+Actual run ID, dataset, split, seed, model and variant, hashes, checkpoint, environment, runtime, status, and failure reason.
+tuning_log.csv
+Candidate configuration ID, tuning seed, validation objective, result, checkpoint, resource use, and selection flag.
+review_scores.parquet
+Run ID, review ID, partition, raw score, and evaluation eligibility. Join labels through the registry or isolate them as evaluation-only fields.
+pathway_scores.parquet
+Same score schema plus pathway_id and the corresponding full-model run ID.
+compute_costs.csv
+Hardware, graph size, encoder cost, graph construction/update cost, training and inference time, peak memory, and timing boundary.
+context_scores.parquet
+Main score schema plus evaluation regime, level, p, mask ID, feature/edge hashes, reused endpoint run ID, and frozen setting ID.
+context_costs.csv
+Construction/update, preprocessing, training, inference, memory, hardware, units, timing boundaries, and regime/level/mask keys.
+For learned models, save predictions in the same canonical review order for train, validation, and test. Predictions on unlabeled context reviews may be saved separately but are not evaluated. Failed or absent predictions require an explicit failed status; never silently evaluate a smaller population. If a deterministic baseline is fitted once and reused across optimization-seed comparisons, record the shared run ID and do not invent independent fits.
+Selection and result files
+File
+Minimum content
+fusion_selection.csv
+Split, seed, objective, budget if applicable, component run IDs, transform, alpha, validation value, and tie rule.
+policy_selection.csv
+Candidate pool ID, objective, budget, selected family/run IDs, alpha if applicable, and validation selection record.
+budget_metrics.csv
+Run or policy ID, scope, condition, budget, n_eval, positives, k, TP, Precision, Recall, Lift, ceiling, and support flags.
+contrast_summary.csv
+Contrast ID, exact first and comparator run/policy IDs, metric, budget, mean difference, seed SD, three interval schemes, and valid counts.
+paired_bootstrap.parquet
+Scheme, replicate, seed or seed-mean indicator, scope, condition, contrast, metric, estimate, validity, and invalid reason.
+queue_overlap.csv
+Component IDs, budget, overlap and unique counts, and positives in each set.
+queue_turnover.csv
+First and comparator IDs, k, entering/leaving counts, entering/leaving positives, and delta_TP.
+selection_stability.csv
+Validation scheme, replicate, objective, selected aliases, family, alpha, and selection frequency summaries.
+context_contrasts.csv
+Graph and comparator IDs, absolute level gaps or paired gap-change ID, metric/budget, k/TP, optimization and mask counts, means/variability, all interval schemes, and support flags.
+graph_value_assessment.csv
+Dataset/budget/scope, comparator pool, frozen policy/model IDs, extra TP, Precision gaps/intervals, measured added time/memory, support, evidence interpretation, and unmeasured adoption costs.
+Store overall AP and ROC AUC in ranking_metrics.csv with the same population keys. Representation and pathway effects use their named contrast files. Controlled-retention effects use context_contrasts.csv with explicit levels and masks. Save representation_checks.json and context_checks.json. For GRAPH_POLICY_PREMIUM, save graph/nongraph pool IDs and the separate F_G_active selection with a positive graph coefficient. Never combine the diagnostic retention pool with the main policy pool.
+condition_metrics.csv and condition_contrasts.csv add original-frame condition IDs, cutoffs, global_queue or within_group_queue scope, counts, prevalence, support, and direct natural-group gap contrasts against both B5 and B6. Controlled effects use evaluation_regime=controlled_retention and remain distinct. cross_dataset_summary.csv aligns explanation, dataset, contrast, scope, budget, effect, intervals, and interpretation without pooling datasets.
+robustness_registry.csv records every planned sensitivity and why an optional analysis was not run. split_sensitivity.csv and temporal_diagnostics.csv retain the exact split and information boundary. Use NA with a reason for unperformed or undefined results. Zero denotes an observed or computed zero, never missing work.
+Appendix D Instructions for the coding assistant
+The following instruction can accompany this document when starting an AI coding session. Supply the actual raw-data locations and available compute resources separately. The document does not assume those paths or resources are already available.
+Implement the attached Review Prioritization Research Protocol as a reproducible research project. Treat the three datasets separately and preserve the registered comparisons. Start with Phase 1 only: inspect source schemas, verify label provenance and mappings, audit review and entity joins, produce P/N/U counts, structural summaries, overlap checks, and condition-support summaries. Do not start full model training in this first phase.
+Create a decision log, validated configurations, artifact schemas, and a complete run matrix. Include B6 with T/R/A/P, preserve the D0/B4a/B5 MLP sequence, and make Stage 12A required. Audit proposed retention masks before comparative model performance. Do not guess labels, source columns, encoders, or unresolved model choices. Confirm intermediate retention and resources from structural support, not a favorable graph outcome.
+Keep raw data immutable. Separate labels, features, training, validation selection, and test evaluation. Unknown labels never become negatives. Implement synthetic checks for B5/B6 information equality, gated context access, exact CFULL reuse, zero-edge graph readout, leave-one-out moments, queues, AP, fusion endpoints, turnover, and integer-weight bootstrap. Do not fabricate results or mark unexecuted work complete.
+After audit decisions are resolved, implement the complete model and context matrix, use shared encoder caches, run the train/validation resource smoke test, and execute registered fits. Update N, F_N, candidate pools, tie rules, contrasts, and additional splits for B6. Freeze selections before test. Report controlled absolute graph gaps and gap changes separately from full-context operational policies. Save failures, deviations, computation measurements, and the graph value assessment even when graphs do not improve.
+For Stage 12A, do not merely delete graph edges while retaining full-context aggregates. A hidden target incidence blocks direct context lookup, and every A/P feature must be recomputed from permitted incidences. Do not change review cohorts, remove difficult cases, reselect masks, or retune by test outcomes. Preserve the fixed encoder and full-context settings across primary retention levels. Record the limited causal and economic scope when interpreting the intervention.
+For each implementation update, report the code changes, checks actually executed, artifacts produced, unresolved blockers, and the next executable step. Distinguish planned work from completed work. If resources prevent a required experiment, describe the constraint and propose a documented remedy instead of silently reducing the study.
+Methodological references
+These references support source-label auditing, information controls, strong comparators, and uncertainty interpretation. Existing work motivates the added controls; the protocol makes no claim that neighborhood summaries, graph comparisons, or review-history scarcity are new ideas.
+[1] Wang, X., Liu, K., and Zhao, J. (2017). Handling Cold-Start Problem in Review Spam Detection by Jointly Embedding Texts and Behaviors. Proceedings of ACL, 366-376. See the labeled and total data descriptions. https://aclanthology.org/P17-1034/
+[2] Kiryo, R., Niu, G., du Plessis, M. C., and Sugiyama, M. (2017). Positive-Unlabeled Learning with Non-Negative Risk Estimator. NeurIPS. https://proceedings.neurips.cc/paper/2017/hash/7cce53cf90577442771720a370c3c723-Abstract.html
+[3] Shchur, O., Mumme, M., Bojchevski, A., and Günnemann, S. (2018; revised 2019). Pitfalls of Graph Neural Network Evaluation. https://arxiv.org/abs/1811.05868
+[4] Owen, A. B., and Eckles, D. (2012). Bootstrapping data arrays of arbitrary order. Annals of Applied Statistics, 6(3), 895-927. https://doi.org/10.1214/12-AOAS547
+[5] Tang, J., Hua, F., Gao, Z., Zhao, P., and Li, J. (2023). GADBench: Revisiting and Benchmarking Supervised Graph Anomaly Detection. Advances in Neural Information Processing Systems, 36, 29628-29653. https://proceedings.neurips.cc/paper_files/paper/2023/file/5eaafd67434a4cfb1cf829722c65f184-Paper-Datasets_and_Benchmarks.pdf

@@ -1,0 +1,67 @@
+diff --git a/src/ecr/config.py b/src/ecr/config.py
+index 89954c5..ed7c0a6 100644
+--- a/src/ecr/config.py
++++ b/src/ecr/config.py
+@@ -1,4 +1,4 @@
+-"""Registered constants for ECR protocol v1.1.
++"""Registered constants for ECR protocol v1.3 (gradient-clip fix, 2026-10-23).
+ 
+ Every value here is either LOCKED by the protocol, CONFIRMED in
+ phase1/decision_log.csv (signed 2026-10-02), or explicitly marked
+@@ -13,7 +13,7 @@ import hashlib
+ import os
+ from pathlib import Path
+ 
+-PROTOCOL_VERSION = "v1.1"
++PROTOCOL_VERSION = "v1.3"
+ REPO_ROOT = Path(__file__).resolve().parents[2]
+ PROTOCOL_PATH = REPO_ROOT / "protocol" / "protocol_v1_1.txt"
+ DECISION_LOG_PATH = REPO_ROOT / "phase1" / "decision_log.csv"
+@@ -177,7 +177,7 @@ HGT_HEADS = 4
+ TFIDF_SETTINGS = [{"C": c, "max_features": mf} for c in (0.1, 0.3, 1.0, 3.0) for mf in (200_000, 500_000, 1_000_000)]
+ DEBERTA_SETTINGS = [{"lr": 2e-5, "epochs": 3}]  # proven smoke recipe; single registered setting
+ 
+-VRAM_GATE_MIB = 45 * 1024  # audit §6: fixed 45 GB gate on gpu-host-1
++VRAM_GATE_MIB = 35 * 1024  # audit §6 v1.3 revision: 45GB->35GB (user-set, per-process cap 32GiB since v1.2; 3GB margin — thinner than the 8GB default, watch for OOM). Was 45*1024.
+ 
+ 
+ def stable_hash_hex(*parts) -> str:
+diff --git a/src/ecr/lane.py b/src/ecr/lane.py
+index 7be8c39..9b39e4d 100644
+--- a/src/ecr/lane.py
++++ b/src/ecr/lane.py
+@@ -27,7 +27,7 @@ import sys, torch
+ from ecr.models.deberta import vram_gate
+ from ecr.cli import main
+ vram_gate()
+-torch.cuda.set_per_process_memory_fraction(24*1024**3/torch.cuda.get_device_properties(0).total_memory, 0)
++torch.cuda.set_per_process_memory_fraction(32*1024**3/torch.cuda.get_device_properties(0).total_memory, 0)
+ main(sys.argv[1:])
+ """
+ 
+diff --git a/src/ecr/models/graphsage.py b/src/ecr/models/graphsage.py
+index ff80264..ee72c83 100644
+--- a/src/ecr/models/graphsage.py
++++ b/src/ecr/models/graphsage.py
+@@ -126,6 +126,8 @@ def fit(kind: str, arrays: dict, y: np.ndarray, train_idx, val_idx, seed: int, s
+         scaler.scale(loss).backward()
+         if ep == 1:
+             inactive.extend(inactive_parameters(model))
++        scaler.unscale_(opt)
++        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)  # ponytail: same fp16+pos_weight BCE fix as mlp.py
+         scaler.step(opt)
+         scaler.update()
+         return float(loss)
+diff --git a/src/ecr/models/mlp.py b/src/ecr/models/mlp.py
+index eab559d..be341eb 100644
+--- a/src/ecr/models/mlp.py
++++ b/src/ecr/models/mlp.py
+@@ -164,6 +164,8 @@ def fit(model_id: str, bundle: dict, y: np.ndarray, train_idx, val_idx, seed: in
+             with torch.autocast("cuda", dtype=torch.float16, enabled=device.startswith("cuda")):
+                 loss = loss_fn(model(X[b].to(device)).squeeze(-1), yt[b].to(device))
+             scaler.scale(loss).backward()
++            scaler.unscale_(opt)
++            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)  # ponytail: fp16+pos_weight BCE can explode (confirmed pos_weight~94 on restaurant); standard fix, ceiling=max_norm tuned if still non-finite
+             scaler.step(opt)
+             scaler.update()
+             tot += float(loss) * len(b)

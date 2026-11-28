@@ -1,0 +1,921 @@
+{
+ "protocol_version": "v1.3",
+ "encoder": {
+  "model_id": "microsoft/deberta-v3-base",
+  "tokenizer": "DebertaV2Tokenizer (slow)",
+  "revision": "main",
+  "max_length": 256,
+  "truncation": "longest_first/right",
+  "pooling": "attention-masked mean of last_hidden_state",
+  "dim": 768
+ },
+ "training": {
+  "optimizer": "AdamW",
+  "batch_size": 16,
+  "precision": "fp16 autocast on GPU",
+  "checkpoint_rule": "max validation AP; ties -> earliest epoch",
+  "class_weight": "w_pos = n_neg_train / n_pos_train, w_neg = 1 (verified train labels only)",
+  "deberta": {
+   "lr": 2e-05,
+   "weight_decay": 0.01,
+   "epochs": 3,
+   "warmup_frac": 0.06,
+   "schedule": "linear warmup + linear decay",
+   "grad_clip": 1.0
+  },
+  "mlp": {
+   "max_epochs": 50,
+   "patience": 5,
+   "schedule": "constant"
+  },
+  "gnn": {
+   "max_epochs": 100,
+   "patience": 10,
+   "layers": 2,
+   "schedule": "constant",
+   "training": "full-batch on review nodes"
+  }
+ },
+ "checkpoint_rule": "max validation AP; ties -> earliest epoch",
+ "class_weight": "w_pos = n_neg_train / n_pos_train, w_neg = 1 (verified train labels only)",
+ "graph_tensor_spec": {
+  "node_types": {
+   "review": "T (frozen B2, dim 768) | R (train-fitted impute+scale) | A review channels (RC-LOO: leave-one-out; RC-Full: target included; SH-Full: neutral zeros)",
+   "user": "A author-stat channels (7): SH-Full = entity aggregates over retained incidences; RC-*: neutral zeros. No entity-ID embeddings, no original degrees (L86, L336)",
+   "business": "A business-stat channels (7): same rule as user"
+  },
+  "edge_types": [
+   [
+    "user",
+    "writes",
+    "review"
+   ],
+   [
+    "review",
+    "written_by",
+    "user"
+   ],
+   [
+    "business",
+    "has",
+    "review"
+   ],
+   [
+    "review",
+    "about",
+    "business"
+   ]
+  ],
+  "edge_rule": "both directions of an incidence retained or removed together (L106, L332)",
+  "self_loops": "none; explicit per-node-type root/self linear update in every layer",
+  "input_projection": "per-node-type Linear(d_type, hidden) (dims differ by type); used by G1 and G2",
+  "layers": 2,
+  "update": "h' = ReLU(W_root[type] h + MSG(h)) with dropout; MSG = conv output, exactly 0 for a node with no incoming edges (no dummy neighbors); identical at C0/CP/CFULL (L341)",
+  "G1_conv": "GraphSAGE mean aggregation on the homogeneous graph, relation types ignored, root_weight=False",
+  "G2_conv": "HGTConv over declared node/edge types, heads=4",
+  "readout": "Linear(hidden, 1) on review nodes; loss on labeled train reviews only",
+  "capacity_matching": "G1 hidden width = integer width whose trainable parameter count is closest to G2's at the registered hidden size (structural rule, never padding, L165)",
+  "C0_behavior": "zero edges -> review score from root path on own T/R and neutral A; message parameters receive no gradient (reported, L341)"
+ },
+ "registered_precision": "fp16 autocast on GPU",
+ "precision_note": "Registered FP16 retained after complete-context forward/backward and 12-epoch G1/G2 checks; malformed zero-filled pilot context is not used.",
+ "models": {
+  "B0": {
+   "name": "Random ranking reference",
+   "inputs": [],
+   "family": "random",
+   "learner": "none",
+   "numeric_precision": "CPU learner default",
+   "candidate_settings": [
+    {}
+   ]
+  },
+  "B1": {
+   "name": "Word+char TF-IDF logistic",
+   "inputs": [
+    "raw_text"
+   ],
+   "family": "tfidf_logistic",
+   "learner": "sklearn",
+   "numeric_precision": "CPU learner default",
+   "candidate_settings": [
+    {
+     "C": 0.1,
+     "max_features": 200000
+    },
+    {
+     "C": 0.1,
+     "max_features": 500000
+    },
+    {
+     "C": 0.1,
+     "max_features": 1000000
+    },
+    {
+     "C": 0.3,
+     "max_features": 200000
+    },
+    {
+     "C": 0.3,
+     "max_features": 500000
+    },
+    {
+     "C": 0.3,
+     "max_features": 1000000
+    },
+    {
+     "C": 1.0,
+     "max_features": 200000
+    },
+    {
+     "C": 1.0,
+     "max_features": 500000
+    },
+    {
+     "C": 1.0,
+     "max_features": 1000000
+    },
+    {
+     "C": 3.0,
+     "max_features": 200000
+    },
+    {
+     "C": 3.0,
+     "max_features": 500000
+    },
+    {
+     "C": 3.0,
+     "max_features": 1000000
+    }
+   ]
+  },
+  "B2": {
+   "name": "Fine-tuned DeBERTa",
+   "inputs": [
+    "raw_text"
+   ],
+   "family": "deberta",
+   "learner": "torch",
+   "numeric_precision": "fp16 autocast on GPU",
+   "candidate_settings": [
+    {
+     "lr": 2e-05,
+     "epochs": 3
+    }
+   ]
+  },
+  "B3": {
+   "name": "LightGBM metadata",
+   "inputs": [
+    "R",
+    "A"
+   ],
+   "family": "lightgbm",
+   "learner": "lightgbm",
+   "numeric_precision": "CPU learner default",
+   "candidate_settings": [
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.03,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.03,
+     "min_child_samples": 20,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.05,
+     "min_child_samples": 100,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.1,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 255,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.1,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.1,
+     "min_child_samples": 50,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    }
+   ]
+  },
+  "B4a": {
+   "name": "MLP",
+   "inputs": [
+    "T",
+    "R",
+    "A"
+   ],
+   "family": "mlp",
+   "learner": "torch",
+   "numeric_precision": "fp16 autocast on GPU",
+   "candidate_settings": [
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 1024,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    }
+   ]
+  },
+  "B4b": {
+   "name": "LightGBM",
+   "inputs": [
+    "T",
+    "R",
+    "A"
+   ],
+   "family": "lightgbm",
+   "learner": "lightgbm",
+   "numeric_precision": "CPU learner default",
+   "candidate_settings": [
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.03,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.03,
+     "min_child_samples": 20,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.05,
+     "min_child_samples": 100,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.1,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 255,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.1,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.1,
+     "min_child_samples": 50,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    }
+   ]
+  },
+  "B5": {
+   "name": "MLP + static neighbor summaries",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "P"
+   ],
+   "family": "mlp",
+   "learner": "torch",
+   "numeric_precision": "fp16 autocast on GPU",
+   "candidate_settings": [
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 1024,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    }
+   ]
+  },
+  "B6": {
+   "name": "LightGBM + static neighbor summaries",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "P"
+   ],
+   "family": "lightgbm",
+   "learner": "lightgbm",
+   "numeric_precision": "CPU learner default",
+   "candidate_settings": [
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.03,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.03,
+     "min_child_samples": 20,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.05,
+     "min_child_samples": 100,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.1,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 255,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.1,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.1,
+     "min_child_samples": 50,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    }
+   ]
+  },
+  "G1": {
+   "name": "Flat GraphSAGE",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "E"
+   ],
+   "family": "graphsage",
+   "learner": "torch_geometric",
+   "numeric_precision": "fp16 autocast on GPU",
+   "candidate_settings": [
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 192,
+     "dropout": 0.3,
+     "lr": 0.0005,
+     "weight_decay": 0.001
+    }
+   ]
+  },
+  "G2": {
+   "name": "HGT",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "E"
+   ],
+   "family": "hgt",
+   "learner": "torch_geometric",
+   "numeric_precision": "fp16 autocast on GPU",
+   "candidate_settings": [
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 192,
+     "dropout": 0.3,
+     "lr": 0.0005,
+     "weight_decay": 0.001
+    }
+   ]
+  },
+  "D0": {
+   "name": "Text embedding MLP diagnostic",
+   "inputs": [
+    "T"
+   ],
+   "family": "mlp",
+   "learner": "torch",
+   "numeric_precision": "fp16 autocast on GPU",
+   "candidate_settings": [
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 1024,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+dataset_id,split_id,seed,first,comparator,budget,k,entering,leaving,entering_pos,leaving_pos,delta_TP
+yelpchi_hotel,S0,46,F_G@precision0.001,best_standalone@precision0.001,0.001,104,43,43,9,18,-9
+yelpchi_hotel,S0,46,F_N@precision0.001,best_standalone@precision0.001,0.001,104,0,0,0,0,0
+yelpchi_hotel,S0,46,F_G@precision0.005,best_standalone@precision0.005,0.005,517,151,151,1,7,-6
+yelpchi_hotel,S0,46,F_N@precision0.005,best_standalone@precision0.005,0.005,517,0,0,0,0,0
+yelpchi_hotel,S0,46,F_G@precision0.01,best_standalone@precision0.01,0.01,1033,295,295,1,0,1
+yelpchi_hotel,S0,46,F_N@precision0.01,best_standalone@precision0.01,0.01,1033,0,0,0,0,0
+yelpchi_hotel,S0,46,F_G@precision0.02,best_standalone@precision0.02,0.02,2066,691,691,0,0,0
+yelpchi_hotel,S0,46,F_N@precision0.02,best_standalone@precision0.02,0.02,2066,0,0,0,0,0
+yelpchi_hotel,S0,46,F_G@precision0.05,best_standalone@precision0.05,0.05,5163,2283,2283,0,0,0
+yelpchi_hotel,S0,46,F_N@precision0.05,best_standalone@precision0.05,0.05,5163,0,0,0,0,0
+yelpchi_hotel,S0,46,F_G@precision0.10,best_standalone@precision0.10,0.10,10326,5225,5225,0,0,0
+yelpchi_hotel,S0,46,F_N@precision0.10,best_standalone@precision0.10,0.10,10326,0,0,0,0,0
+yelpchi_hotel,S0,46,F_G@precision0.20,best_standalone@precision0.20,0.20,20651,10116,10116,0,0,0
+yelpchi_hotel,S0,46,F_N@precision0.20,best_standalone@precision0.20,0.20,20651,0,0,0,0,0

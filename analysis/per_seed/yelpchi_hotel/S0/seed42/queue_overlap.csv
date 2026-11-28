@@ -1,0 +1,15 @@
+dataset_id,split_id,seed,component_a,component_b,budget,overlap,unique_a,unique_b,pos_overlap,pos_unique_a,pos_unique_b,fusion
+yelpchi_hotel,S0,42,B2,G1,0.001,0,104,104,0,1,51,F_G
+yelpchi_hotel,S0,42,B2,B6,0.001,0,104,104,0,1,63,F_N
+yelpchi_hotel,S0,42,B2,G1,0.005,2,515,515,0,1,106,F_G
+yelpchi_hotel,S0,42,B2,B6,0.005,3,514,514,1,0,111,F_N
+yelpchi_hotel,S0,42,B2,G1,0.01,13,1020,1020,3,1,113,F_G
+yelpchi_hotel,S0,42,B2,B6,0.01,18,1015,1015,4,0,113,F_N
+yelpchi_hotel,S0,42,B2,G1,0.02,51,2015,2015,3,1,113,F_G
+yelpchi_hotel,S0,42,B2,B6,0.02,60,2006,2006,4,0,114,F_N
+yelpchi_hotel,S0,42,B2,G1,0.05,301,4862,4862,4,1,112,F_G
+yelpchi_hotel,S0,42,B2,B6,0.05,305,4858,4858,5,0,113,F_N
+yelpchi_hotel,S0,42,B2,G1,0.10,1154,9172,9172,10,1,106,F_G
+yelpchi_hotel,S0,42,B2,B6,0.10,1101,9225,9225,11,0,107,F_N
+yelpchi_hotel,S0,42,B2,G1,0.20,4422,16229,16229,32,2,84,F_G
+yelpchi_hotel,S0,42,B2,B6,0.20,4382,16269,16269,34,0,84,F_N

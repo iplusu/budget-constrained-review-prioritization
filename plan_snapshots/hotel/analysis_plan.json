@@ -1,0 +1,893 @@
+{
+ "protocol_version": "v1.3",
+ "protocol_sha256": "5324b1bce88d5cb20db247bb32a8bd5aed7cff122da01bd7a8cd5e738254fe7b",
+ "config_sha256": "225fbf2dc8b218d0de258e1561e7042a2b74361056e055ec0c093f59fa3128d9",
+ "freeze_timestamp": "2026-10-23T17:54:30+00:00",
+ "scope": {
+  "datasets": [
+   "yelpnyc",
+   "yelpchi_restaurant",
+   "yelpchi_hotel"
+  ],
+  "analysis": "each dataset separately; no pooling of raw data, scores or bootstrap draws (L9, L306)",
+  "frame": "retrospective transductive; train labels fit, validation selects, test evaluates (L83, L396)",
+  "target_population": "reviews with verified source labels (proxy suspicious labels, L49)",
+  "nyc_source": "canonical remapped file, real user IDs, all 359,052 rows incl. 95 added (RESOLVE_6)",
+  "missing_dates": "epoch-1970 -> missing; blocks time analyses only",
+  "missing_entity_ids": "excluded from supervised cohort (none observed in audit)",
+  "missing_text": "empty string + text_missing indicator in R; review stays in cohort",
+  "prior_exposure": "Prior ECR paper results on these datasets (<prior-paper-pdf>) and earlier step18B2 runs are known to the team; the Phase 1 NYC seed-42 smoke used train/validation only. New code and splits do not create unseen data (L11, L25). Revision v1.1 dated 2026-10-01."
+ },
+ "splits": {
+  "ratios": {
+   "train": 0.7,
+   "validation": 0.15,
+   "test": 0.15
+  },
+  "method": "per-class SHA256(dataset|split_id|split_seed|review_id) order; floor(0.70n) train, floor(0.15n) validation, remainder test",
+  "split_seeds": {
+   "S0": 20261001,
+   "S1": 20261002,
+   "S2": 20261003
+  },
+  "primary": "S0",
+  "additional": [
+   "S1",
+   "S2"
+  ],
+  "split_seed_status": "IMPLEMENTER_REGISTERED; frozen by this plan before training",
+  "membership": "split_manifest.parquet saved per dataset/split (L81)"
+ },
+ "seeds": {
+  "optimization": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "additional_split_optimization": [
+   42,
+   43,
+   44
+  ],
+  "tuning": 42,
+  "mask_seeds": [
+   260101,
+   260102,
+   260103
+  ],
+  "bootstrap_base": 20261004
+ },
+ "models": {
+  "B0": {
+   "name": "Random ranking reference",
+   "inputs": [],
+   "family": "random",
+   "learner": "none",
+   "gpu": false
+  },
+  "B1": {
+   "name": "Word+char TF-IDF logistic",
+   "inputs": [
+    "raw_text"
+   ],
+   "family": "tfidf_logistic",
+   "learner": "sklearn",
+   "gpu": false
+  },
+  "B2": {
+   "name": "Fine-tuned DeBERTa",
+   "inputs": [
+    "raw_text"
+   ],
+   "family": "deberta",
+   "learner": "torch",
+   "gpu": true
+  },
+  "B3": {
+   "name": "LightGBM metadata",
+   "inputs": [
+    "R",
+    "A"
+   ],
+   "family": "lightgbm",
+   "learner": "lightgbm",
+   "gpu": false
+  },
+  "B4a": {
+   "name": "MLP",
+   "inputs": [
+    "T",
+    "R",
+    "A"
+   ],
+   "family": "mlp",
+   "learner": "torch",
+   "gpu": true
+  },
+  "B4b": {
+   "name": "LightGBM",
+   "inputs": [
+    "T",
+    "R",
+    "A"
+   ],
+   "family": "lightgbm",
+   "learner": "lightgbm",
+   "gpu": false
+  },
+  "B5": {
+   "name": "MLP + static neighbor summaries",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "P"
+   ],
+   "family": "mlp",
+   "learner": "torch",
+   "gpu": true
+  },
+  "B6": {
+   "name": "LightGBM + static neighbor summaries",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "P"
+   ],
+   "family": "lightgbm",
+   "learner": "lightgbm",
+   "gpu": false
+  },
+  "G1": {
+   "name": "Flat GraphSAGE",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "E"
+   ],
+   "family": "graphsage",
+   "learner": "torch_geometric",
+   "gpu": true
+  },
+  "G2": {
+   "name": "HGT",
+   "inputs": [
+    "T",
+    "R",
+    "A",
+    "E"
+   ],
+   "family": "hgt",
+   "learner": "torch_geometric",
+   "gpu": true
+  },
+  "D0": {
+   "name": "Text embedding MLP diagnostic",
+   "inputs": [
+    "T"
+   ],
+   "family": "mlp",
+   "learner": "torch",
+   "gpu": true
+  }
+ },
+ "aliases": {
+  "B4": [
+   "B4a",
+   "B4b"
+  ],
+  "N": [
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "G": [
+   "G1",
+   "G2"
+  ]
+ },
+ "alias_rule": "validation AP within dataset/split/seed; ties -> registered model order ('B0', 'B1', 'B2', 'B3', 'B4a', 'B4b', 'B5', 'B6', 'G1', 'G2', 'D0')",
+ "tuning": {
+  "max_settings_per_family": 12,
+  "tuning_seed": 42,
+  "convention": "single tuning seed 42; settings frozen before the five-seed runs (CONFIRM_1)",
+  "search_spaces": {
+   "lightgbm(B3,B4b,B6)": [
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.05,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.03,
+     "min_child_samples": 50,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.03,
+     "min_child_samples": 20,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.05,
+     "min_child_samples": 100,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.1,
+     "min_child_samples": 20,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 15,
+     "learning_rate": 0.05,
+     "min_child_samples": 50,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    },
+    {
+     "num_leaves": 255,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 0.6,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 63,
+     "learning_rate": 0.1,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 5.0
+    },
+    {
+     "num_leaves": 31,
+     "learning_rate": 0.03,
+     "min_child_samples": 100,
+     "feature_fraction": 1.0,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 0.0
+    },
+    {
+     "num_leaves": 127,
+     "learning_rate": 0.1,
+     "min_child_samples": 50,
+     "feature_fraction": 0.8,
+     "bagging_fraction": 0.8,
+     "lambda_l2": 1.0
+    }
+   ],
+   "lightgbm_fixed": {
+    "n_estimators": 2000,
+    "early_stopping_rounds": 100,
+    "bagging_freq": 1,
+    "metric": "average_precision"
+   },
+   "mlp(D0,B4a,B5)": [
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 512,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 1024,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    }
+   ],
+   "mlp_structure": "Linear(d,h)-ReLU-Dropout-Linear(h,h)-ReLU-Dropout-Linear(h,1)",
+   "gnn(G1,G2)": [
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 128,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 256,
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.4,
+     "lr": 0.0003,
+     "weight_decay": 0.0001
+    },
+    {
+     "hidden": 64,
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01
+    },
+    {
+     "hidden": 192,
+     "dropout": 0.3,
+     "lr": 0.0005,
+     "weight_decay": 0.001
+    }
+   ],
+   "tfidf(B1)": [
+    {
+     "C": 0.1,
+     "max_features": 200000
+    },
+    {
+     "C": 0.1,
+     "max_features": 500000
+    },
+    {
+     "C": 0.1,
+     "max_features": 1000000
+    },
+    {
+     "C": 0.3,
+     "max_features": 200000
+    },
+    {
+     "C": 0.3,
+     "max_features": 500000
+    },
+    {
+     "C": 0.3,
+     "max_features": 1000000
+    },
+    {
+     "C": 1.0,
+     "max_features": 200000
+    },
+    {
+     "C": 1.0,
+     "max_features": 500000
+    },
+    {
+     "C": 1.0,
+     "max_features": 1000000
+    },
+    {
+     "C": 3.0,
+     "max_features": 200000
+    },
+    {
+     "C": 3.0,
+     "max_features": 500000
+    },
+    {
+     "C": 3.0,
+     "max_features": 1000000
+    }
+   ],
+   "deberta(B2)": [
+    {
+     "lr": 2e-05,
+     "epochs": 3
+    }
+   ]
+  }
+ },
+ "training": {
+  "optimizer": "AdamW",
+  "batch_size": 16,
+  "precision": "fp16 autocast on GPU",
+  "checkpoint_rule": "max validation AP; ties -> earliest epoch",
+  "class_weight": "w_pos = n_neg_train / n_pos_train, w_neg = 1 (verified train labels only)",
+  "deberta": {
+   "lr": 2e-05,
+   "weight_decay": 0.01,
+   "epochs": 3,
+   "warmup_frac": 0.06,
+   "schedule": "linear warmup + linear decay",
+   "grad_clip": 1.0
+  },
+  "mlp": {
+   "max_epochs": 50,
+   "patience": 5,
+   "schedule": "constant"
+  },
+  "gnn": {
+   "max_epochs": 100,
+   "patience": 10,
+   "layers": 2,
+   "schedule": "constant",
+   "training": "full-batch on review nodes"
+  }
+ },
+ "encoder": {
+  "model_id": "microsoft/deberta-v3-base",
+  "tokenizer": "DebertaV2Tokenizer (slow)",
+  "revision": "main",
+  "max_length": 256,
+  "truncation": "longest_first/right",
+  "pooling": "attention-masked mean of last_hidden_state",
+  "dim": 768
+ },
+ "graph_tensor_spec": {
+  "node_types": {
+   "review": "T (frozen B2, dim 768) | R (train-fitted impute+scale) | A review channels (RC-LOO: leave-one-out; RC-Full: target included; SH-Full: neutral zeros)",
+   "user": "A author-stat channels (7): SH-Full = entity aggregates over retained incidences; RC-*: neutral zeros. No entity-ID embeddings, no original degrees (L86, L336)",
+   "business": "A business-stat channels (7): same rule as user"
+  },
+  "edge_types": [
+   [
+    "user",
+    "writes",
+    "review"
+   ],
+   [
+    "review",
+    "written_by",
+    "user"
+   ],
+   [
+    "business",
+    "has",
+    "review"
+   ],
+   [
+    "review",
+    "about",
+    "business"
+   ]
+  ],
+  "edge_rule": "both directions of an incidence retained or removed together (L106, L332)",
+  "self_loops": "none; explicit per-node-type root/self linear update in every layer",
+  "input_projection": "per-node-type Linear(d_type, hidden) (dims differ by type); used by G1 and G2",
+  "layers": 2,
+  "update": "h' = ReLU(W_root[type] h + MSG(h)) with dropout; MSG = conv output, exactly 0 for a node with no incoming edges (no dummy neighbors); identical at C0/CP/CFULL (L341)",
+  "G1_conv": "GraphSAGE mean aggregation on the homogeneous graph, relation types ignored, root_weight=False",
+  "G2_conv": "HGTConv over declared node/edge types, heads=4",
+  "readout": "Linear(hidden, 1) on review nodes; loss on labeled train reviews only",
+  "capacity_matching": "G1 hidden width = integer width whose trainable parameter count is closest to G2's at the registered hidden size (structural rule, never padding, L165)",
+  "C0_behavior": "zero edges -> review score from root path on own T/R and neutral A; message parameters receive no gradient (reported, L341)"
+ },
+ "budgets": {
+  "grid": [
+   "0.001",
+   "0.005",
+   "0.01",
+   "0.02",
+   "0.05",
+   "0.10",
+   "0.20"
+  ],
+  "headline": [
+   "0.001",
+   "0.005",
+   "0.01",
+   "0.02"
+  ],
+  "fixed_policy": [
+   "0.005",
+   "0.01",
+   "0.02",
+   "0.05"
+  ],
+  "k_rule": "k = ceil(budget * n_eval), exact rational",
+  "coarse_queue_k_below": 50,
+  "precision_references": [
+   0.01,
+   0.02,
+   0.05
+  ]
+ },
+ "fusion": {
+  "alpha_grid": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "alpha_meaning": "weight on S_T (B2); 1-alpha on S_G or S_N",
+  "transform": "validation ECDF midrank (raw-score fusion = sensitivity)",
+  "endpoints": "alpha 0/1 return raw component scores and queue ordering",
+  "F_G_active_grid": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ]
+ },
+ "headline_comparisons": [
+  "INFO_RA",
+  "INFO_P",
+  "GRAPH_G1_B5",
+  "GRAPH_G2_B5",
+  "ARCH",
+  "FUSION_STANDALONE",
+  "FUSION_CONTROL"
+ ],
+ "contrasts": {
+  "INFO_RA": {
+   "first": "B4a",
+   "comparator": "D0"
+  },
+  "INFO_P": {
+   "first": "B5",
+   "comparator": "B4a"
+  },
+  "GRAPH_G1_B5": {
+   "first": "G1",
+   "comparator": "B5"
+  },
+  "GRAPH_G2_B5": {
+   "first": "G2",
+   "comparator": "B5"
+  },
+  "ARCH": {
+   "first": "G2",
+   "comparator": "G1"
+  },
+  "FUSION_STANDALONE": {
+   "first": "F_G",
+   "comparator": "best_standalone"
+  },
+  "FUSION_CONTROL": {
+   "first": "F_G",
+   "comparator": "F_N"
+  },
+  "POLICY_SWITCH": {
+   "first": "budget_specific_policy",
+   "comparator": "fixed_policy"
+  },
+  "INFO_P_TREE": {
+   "first": "B6",
+   "comparator": "B4b"
+  },
+  "GRAPH_G1_B6": {
+   "first": "G1",
+   "comparator": "B6"
+  },
+  "GRAPH_G2_B6": {
+   "first": "G2",
+   "comparator": "B6"
+  },
+  "GRAPH_POLICY_PREMIUM": {
+   "first": "graph_policy",
+   "comparator": "nongraph_policy"
+  }
+ },
+ "graph_extra_comparators": "each graph also vs N and vs objective-specific best nongraph standalone (L254)",
+ "policies": {
+  "order": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "G1",
+   "G2",
+   "F_G",
+   "F_N"
+  ],
+  "standalone_pool": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "G1",
+   "G2"
+  ],
+  "nongraph_standalone_pool": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "graph_policy_pool": [
+   "G1",
+   "G2",
+   "F_G_active"
+  ],
+  "nongraph_policy_pool": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "F_N"
+  ]
+ },
+ "tie_rules": {
+  "queue": "descending score, then SHA256(dataset_id|review_id) hex ascending (utf-8), then review_id; never Python hash() (L222)",
+  "ap_auc": "standard threshold treatment of tied scores (noninterpolated AP)",
+  "alias": "validation AP, then registered model order",
+  "alpha": "objective, then validation AP, then proximity to a standalone endpoint, then ascending alpha",
+  "policy": "objective, then validation AP, then registered candidate order (F_G_active takes F_G slot)",
+  "checkpoint": "max validation AP; ties keep earliest epoch",
+  "tuning": "max validation AP; ties keep earliest registered setting"
+ },
+ "resampling": {
+  "schemes": [
+   "user",
+   "business",
+   "crossed"
+  ],
+  "replicates": 2000,
+  "selection_stability_replicates": 200,
+  "rule": "paired differences on shared replicate weights; seed-average (masks first for CP); NA replicates kept and counted; percentile 95% pointwise intervals"
+ },
+ "context_groups": {
+  "author": [
+   [
+    "A0",
+    0,
+    0
+   ],
+   [
+    "A1_4",
+    1,
+    4
+   ],
+   [
+    "A5p",
+    5,
+    null
+   ]
+  ],
+  "business": [
+   [
+    "Bz0",
+    0,
+    0
+   ],
+   [
+    "B1_19",
+    1,
+    19
+   ],
+   [
+    "B20p",
+    20,
+    null
+   ]
+  ],
+  "min_reviews": 100,
+  "min_per_class": 20,
+  "notes": "chi_hotel author group A0 carries small-group flag (CONFIRM_2)"
+ },
+ "resources": {
+  "primary_gpu_host": "gpu-host-1 H100 NVL (45 GB VRAM gate)",
+  "secondary": "gpu-host-2 (dynamic gate)",
+  "data_host": "data-host (read-only raw)",
+  "vram_gate_mib": 35840
+ },
+ "decision_log": [
+  {
+   "decision_id": "RESOLVE_1_source_schema_label_mapping",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "RESOLVE_2_model_graph_tensor_spec",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "RESOLVE_3_text_encoder_preprocessing",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "RESOLVE_4_training_reproducibility",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "RESOLVE_5_computing_measurement_plan",
+   "status": "DEFERRABLE",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "RESOLVE_6_NYC_user_id_remap",
+   "status": "RESOLVED_EXECUTED",
+   "resolution_date": "2026-10-02"
+  },
+  {
+   "decision_id": "CONFIRM_1_tuning_effort",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "CONFIRM_2_context_groups",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "CONFIRM_3_support_and_fixed_policy",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "CONFIRM_4_retention_cp_and_seeds",
+   "status": "CONFIRMED_SIGNED",
+   "resolution_date": ""
+  },
+  {
+   "decision_id": "LOCKED_all",
+   "status": "LOCKED",
+   "resolution_date": ""
+  }
+ ],
+ "exploratory_changes": []
+}

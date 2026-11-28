@@ -1,0 +1,398 @@
+{
+ "yelpchi_hotel/S0/cohort_manifest.json": {
+  "dataset_id": "yelpchi_hotel",
+  "split_id": "S0",
+  "split_seed": 20261001,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 103133
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 118
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 481284
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 545
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 103132
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 116
+   }
+  ],
+  "membership_sha256": "e138a7da1373eb01f164ee19c65e5763bbc8f5434ddad87332a9857b4e9fbdbb"
+ },
+ "yelpchi_hotel/S1/cohort_manifest.json": {
+  "dataset_id": "yelpchi_hotel",
+  "split_id": "S1",
+  "split_seed": 20261002,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 103133
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 118
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 481284
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 545
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 103132
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 116
+   }
+  ],
+  "membership_sha256": "066af7c1ca7b2e958621abc0b0cc0520e3f606237d951c1f81dc70558581e5d2"
+ },
+ "yelpchi_hotel/S2/cohort_manifest.json": {
+  "dataset_id": "yelpchi_hotel",
+  "split_id": "S2",
+  "split_seed": 20261003,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 103133
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 118
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 481284
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 545
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 103132
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 116
+   }
+  ],
+  "membership_sha256": "48d2e381f476e1e828e33c64c9f9b09ed02523f6db2ce3c3df73e3219d69d237"
+ },
+ "yelpchi_restaurant/S0/cohort_manifest.json": {
+  "dataset_id": "yelpchi_restaurant",
+  "split_id": "S0",
+  "split_seed": 20261001,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 117026
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 1246
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 546117
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 5810
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 117025
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 1245
+   }
+  ],
+  "membership_sha256": "06154845e0d2f923366633ca912745937776eef3d278b748a828da8f1ccd09dd"
+ },
+ "yelpchi_restaurant/S1/cohort_manifest.json": {
+  "dataset_id": "yelpchi_restaurant",
+  "split_id": "S1",
+  "split_seed": 20261002,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 117026
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 1246
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 546117
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 5810
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 117025
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 1245
+   }
+  ],
+  "membership_sha256": "d44c5cf70f854c8e1874063f72c3f58365ff9ca0ebf969ca4c6a745731873075"
+ },
+ "yelpchi_restaurant/S2/cohort_manifest.json": {
+  "dataset_id": "yelpchi_restaurant",
+  "split_id": "S2",
+  "split_seed": 20261003,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 117026
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 1246
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 546117
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 5810
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 117025
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 1245
+   }
+  ],
+  "membership_sha256": "d54a4e10cb7d496a9807d4ad560bb8684fc029605c823d407eb93052068759a6"
+ },
+ "yelpnyc/S0/cohort_manifest.json": {
+  "dataset_id": "yelpnyc",
+  "split_id": "S0",
+  "split_seed": 20261001,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 48326
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 5534
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 225516
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 25819
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 48325
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 5532
+   }
+  ],
+  "membership_sha256": "c2bc3fc92bfca06fe6e984676057116cb612fd8e5126e91a2dee712753888467"
+ },
+ "yelpnyc/S1/cohort_manifest.json": {
+  "dataset_id": "yelpnyc",
+  "split_id": "S1",
+  "split_seed": 20261002,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 48326
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 5534
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 225516
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 25819
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 48325
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 5532
+   }
+  ],
+  "membership_sha256": "4801e4923aa7183e415b99c74f3373883b20a1b92f3bdeb6e642306ece9d2fd5"
+ },
+ "yelpnyc/S2/cohort_manifest.json": {
+  "dataset_id": "yelpnyc",
+  "split_id": "S2",
+  "split_seed": 20261003,
+  "checks": {
+   "disjoint": true,
+   "union_equals_cohort": true,
+   "context_in_no_partition": true,
+   "context_not_eligible": true
+  },
+  "counts": [
+   {
+    "split": "test",
+    "label_state": "negative",
+    "n": 48326
+   },
+   {
+    "split": "test",
+    "label_state": "positive",
+    "n": 5534
+   },
+   {
+    "split": "train",
+    "label_state": "negative",
+    "n": 225516
+   },
+   {
+    "split": "train",
+    "label_state": "positive",
+    "n": 25819
+   },
+   {
+    "split": "validation",
+    "label_state": "negative",
+    "n": 48325
+   },
+   {
+    "split": "validation",
+    "label_state": "positive",
+    "n": 5532
+   }
+  ],
+  "membership_sha256": "12320866d6170d7e4e4ecbecb4227731bfdaf2bcc2e337b072028c0e23e111f9"
+ }
+}
