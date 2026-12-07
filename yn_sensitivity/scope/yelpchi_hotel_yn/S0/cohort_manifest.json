@@ -1,0 +1,44 @@
+{
+ "dataset_id": "yelpchi_hotel_yn",
+ "split_id": "S0",
+ "split_seed": 20261001,
+ "checks": {
+  "disjoint": true,
+  "union_equals_cohort": true,
+  "context_in_no_partition": true,
+  "context_not_eligible": true
+ },
+ "counts": [
+  {
+   "split": "test",
+   "label_state": "negative",
+   "n": 763
+  },
+  {
+   "split": "test",
+   "label_state": "positive",
+   "n": 118
+  },
+  {
+   "split": "train",
+   "label_state": "negative",
+   "n": 3554
+  },
+  {
+   "split": "train",
+   "label_state": "positive",
+   "n": 545
+  },
+  {
+   "split": "validation",
+   "label_state": "negative",
+   "n": 761
+  },
+  {
+   "split": "validation",
+   "label_state": "positive",
+   "n": 116
+  }
+ ],
+ "membership_sha256": "f65a508c0d21e4ea38b8aec2bd224c73b59f7dec82625db28c3432686602eee5"
+}

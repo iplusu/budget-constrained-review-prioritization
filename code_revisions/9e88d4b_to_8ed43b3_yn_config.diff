@@ -1,0 +1,27 @@
+# Configuration change for the A4 Y/N scope (commit 8ed43b3 on top of 9e88d4b6); context lines follow the public code/ snapshot.
+diff --git a/src/ecr/config.py b/src/ecr/config.py
+index 2acf69a..e0c4bd1 100644
+--- a/src/ecr/config.py
++++ b/src/ecr/config.py
+@@ -20,7 +20,8 @@ PROTOCOL_PATH = REPO_ROOT / "protocol" / "protocol_v1_1.txt"
+ DECISION_LOG_PATH = REPO_ROOT / "phase1" / "decision_log.csv"
+ 
+ # --- datasets (L30: dataset IDs; L9: analysed separately) -------------------
+-DATASET_IDS = ("yelpnyc", "yelpchi_restaurant", "yelpchi_hotel")
++# A4 (AMENDMENTS.md, 2026-11-28): YelpCHI Y/N sensitivity scope; v1.3 IDs stay in SOURCES.
++DATASET_IDS = ('yelpchi_hotel_ynctx', 'yelpchi_restaurant_ynctx', 'yelpchi_hotel_yn', 'yelpchi_restaurant_yn')
+ # Raw data lives on the data-host host; ECR_DATA_ROOT points at it. Paths relative to it.
+ DATA_ROOT = Path(os.environ.get("ECR_DATA_ROOT", "/data/ecr_raw"))
+ SOURCES = {
+@@ -36,6 +37,11 @@ SOURCES = {
+                       "sha256": "14b752f758fbbfd47f3a3fa6e4dcfddfd3d2b8c8ff7e163a3891eeb250928600",
+                       "rows": 688328, "user_col": "user_id"},
+ }
++# A4 Y/N inputs (built by build_yn_csv.py from the v1.3 CSVs + DB flagged keys)
++SOURCES['yelpchi_hotel_ynctx'] = {"path": 'raw/yelpchi_hotel_ynctx.csv', "sha256": '487f303027ec71c4ac3135495d43bf586bd1b9d7321b84929311b350550a0c79', "rows": 688328, "user_col": "user_id"}
++SOURCES['yelpchi_restaurant_ynctx'] = {"path": 'raw/yelpchi_restaurant_ynctx.csv', "sha256": 'ea3a68682620300b86c01e21313af278eb3ccbe537aa4f78946583e85f90cef1', "rows": 788469, "user_col": "user_id"}
++SOURCES['yelpchi_hotel_yn'] = {"path": 'raw/yelpchi_hotel_yn.csv', "sha256": '3f76b798ae168346f3956f10d2a9f7351314c6470389d0d90ea45597d3611af9', "rows": 5857, "user_col": "user_id"}
++SOURCES['yelpchi_restaurant_yn'] = {"path": 'raw/yelpchi_restaurant_yn.csv', "sha256": 'a54774d7dd077c3126c350484b80a62d5868f9cdbb5395cdefb444472fca51c1', "rows": 67017, "user_col": "user_id"}
+ RAW_COLUMNS = ("review_id", "user_id", "product_id", "rating", "timestamp", "text", "label")
+ 
+ # --- labels (L33, L36-47; decision RESOLVE_1: 1=suspicious, 0=normal) -------

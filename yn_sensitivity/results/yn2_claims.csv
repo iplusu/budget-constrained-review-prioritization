@@ -1,0 +1,13 @@
+dataset_id,v13_dataset,claim,v13_favors_first,yn_favors_first,v13_favors_comparator,yn_favors_comparator,v13_uncertain,yn_uncertain,v13_other,yn_other,reading,favors_first_cells
+yelpchi_hotel_ynctx,yelpchi_hotel,C1_C2_graph_vs_B6,0,0,10,1,6,5,0,10,held,
+yelpchi_hotel_ynctx,yelpchi_hotel,C3_policy_premium,0,0,3,1,5,2,0,5,held,
+yelpchi_hotel_ynctx,yelpchi_hotel,C4_graph_vs_B5,5,0,0,0,11,6,0,10,count shift (descriptive),
+yelpchi_restaurant_ynctx,yelpchi_restaurant,C1_C2_graph_vs_B6,0,0,15,7,1,7,0,2,held,
+yelpchi_restaurant_ynctx,yelpchi_restaurant,C3_policy_premium,0,0,7,3,1,4,0,1,held,
+yelpchi_restaurant_ynctx,yelpchi_restaurant,C4_graph_vs_B5,0,0,15,2,1,12,0,2,count shift (descriptive),
+yelpchi_hotel_yn,yelpchi_hotel,C1_C2_graph_vs_B6,0,0,10,0,6,6,0,10,held,
+yelpchi_hotel_yn,yelpchi_hotel,C3_policy_premium,0,0,3,0,5,3,0,5,held,
+yelpchi_hotel_yn,yelpchi_hotel,C4_graph_vs_B5,5,0,0,0,11,6,0,10,count shift (descriptive),
+yelpchi_restaurant_yn,yelpchi_restaurant,C1_C2_graph_vs_B6,0,0,15,0,1,14,0,2,held,
+yelpchi_restaurant_yn,yelpchi_restaurant,C3_policy_premium,0,0,7,0,1,7,0,1,held,
+yelpchi_restaurant_yn,yelpchi_restaurant,C4_graph_vs_B5,0,0,15,0,1,14,0,2,count shift (descriptive),

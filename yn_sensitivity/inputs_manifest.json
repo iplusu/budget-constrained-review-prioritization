@@ -1,0 +1,46 @@
+{
+ "yelpchi_hotel_ynctx": {
+  "path": "raw/yelpchi_hotel_ynctx.csv",
+  "sha256": "487f303027ec71c4ac3135495d43bf586bd1b9d7321b84929311b350550a0c79",
+  "rows": 688328,
+  "user_col": "user_id"
+ },
+ "yelpchi_hotel_yn": {
+  "path": "raw/yelpchi_hotel_yn.csv",
+  "sha256": "3f76b798ae168346f3956f10d2a9f7351314c6470389d0d90ea45597d3611af9",
+  "rows": 5857,
+  "user_col": "user_id"
+ },
+ "_keys_hotel": {
+  "file": "yn_flag_keys_hotel.tsv.gz",
+  "sha256": "51cf39f6611728acb04215a8c1cceb3f6c227f04c42d5f8a2c2e0427d053807a",
+  "flag_x_label": {
+   "NR|0": 415707,
+   "N|0": 5078,
+   "YR|0": 266764,
+   "Y|1": 779
+  }
+ },
+ "yelpchi_restaurant_ynctx": {
+  "path": "raw/yelpchi_restaurant_ynctx.csv",
+  "sha256": "ea3a68682620300b86c01e21313af278eb3ccbe537aa4f78946583e85f90cef1",
+  "rows": 788469,
+  "user_col": "user_id"
+ },
+ "yelpchi_restaurant_yn": {
+  "path": "raw/yelpchi_restaurant_yn.csv",
+  "sha256": "a54774d7dd077c3126c350484b80a62d5868f9cdbb5395cdefb444472fca51c1",
+  "rows": 67017,
+  "user_col": "user_id"
+ },
+ "_keys_restaurant": {
+  "file": "yn_flag_keys_restaurant.tsv.gz",
+  "sha256": "37690c1e9cf2f2bfa870d84de228dfa39ae50c88d28ed1cd283b98829a77f92c",
+  "flag_x_label": {
+   "NR|0": 402774,
+   "N|0": 58716,
+   "YR|0": 318678,
+   "Y|1": 8301
+  }
+ }
+}

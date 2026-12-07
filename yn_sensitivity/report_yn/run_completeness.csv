@@ -1,0 +1,9 @@
+dataset_id,split_id,status,n
+yelpchi_hotel_yn,S0,completed,175
+yelpchi_hotel_yn,S0,tuning_completed,9
+yelpchi_hotel_ynctx,S0,completed,175
+yelpchi_hotel_ynctx,S0,tuning_completed,9
+yelpchi_restaurant_yn,S0,completed,175
+yelpchi_restaurant_yn,S0,tuning_completed,9
+yelpchi_restaurant_ynctx,S0,completed,175
+yelpchi_restaurant_ynctx,S0,tuning_completed,9

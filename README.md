@@ -17,6 +17,8 @@ comparators for ranking suspicious reviews under fixed inspection budgets on thr
 | `analysis/data/` | Per-seed ranking, budget, policy, and fusion metrics plus cohort manifests, collected from every `<dataset>/<split>/seed<k>/` directory by `analysis/scripts/collect_metrics.py`. |
 | `analysis/per_seed/` | Per-seed `ranking_metrics.csv`, `budget_metrics.csv`, `condition_metrics.csv`, `fusion_selection.csv`, `policy_selection.csv`, `queue_overlap.csv`, `queue_turnover.csv` (S0, seeds 42–46) and `selection.json` (all splits). |
 | `analysis/scripts/make_tables.py` | Generates all manuscript tables (`analysis/tables/*.tex`, written at run time), figure data (`analysis/figdata/*.dat`), and `analysis/numbers.json`. |
+| `yn_sensitivity/` | YelpCHI Y/N label-set sensitivity (manuscript Table 7): amendment A4 (`AMENDMENT_A4_YN.md`), input builder (`build_yn_csv.py`) and input checksums (`inputs_manifest.json`), the `ecr report` outputs of the Y/N scope (`report_yn/`), support and B2 records (`scope/`), the frozen comparison script (`compare_yn.py`) and its outputs (`results/`), and the Table 7 generator (`make_yn_tables.py`, output `tables/`). Aggregated and de-identified files only. |
+| `analysis/panel_diagnostics/` | Training-free diagnostics added in the second revision: provenance-only AP/AUC on the YelpCHI S0 test sets, S0 train/test reviewer overlap, and per-seed S0 AP signs (`panel_diagnostics.py` and its CSV outputs). |
 | `analysis/compute_revision_numbers.py` | Computes the numbers added in the revision (B3 budget means cross-checked against the table and figure, B2 diagnostics, fusion-weight and policy counts) into `analysis/revision_numbers.json`; asserts that every pre-existing figure value reproduces at five decimals. |
 
 ## Code revisions
@@ -71,8 +73,15 @@ SHA-256 values in `code/src/ecr/config.py` (`SOURCES`) and `code/phase1/data_man
   file's `pseudo_user_<N>_<k>` identifiers are decoded to `u_<N>` in a `real_user` column; the derivation and its
   verification are recorded as decision `RESOLVE_6` in `code/phase1/decision_log.csv`.
 - **YelpCHI-Restaurant** (788,469 rows, SHA-256 `02d9ca69…80f61e`) and **YelpCHI-Hotel** (688,328 rows,
-  SHA-256 `14b752f7…250928600`): source and sharing terms await confirmation by the authors, matching the current
-  manuscript.
+  SHA-256 `14b752f7…250928600`): derived from the Chicago restaurant and hotel crawls of the Yelp Filter Dataset
+  distributed by Mukherjee et al. (ICWSM 2013). That dataset is subject to the provider's research-use and
+  non-redistribution terms; access inquiries go to the original dataset providers. The Y/N sensitivity inputs are
+  built from these files and a review-to-flag key file exported from the source databases (`yn_sensitivity/build_yn_csv.py`);
+  the key files stay with the restricted data, and `yn_sensitivity/inputs_manifest.json` records their checksums and
+  flag-by-label counts.
+- `code/phase1/decision_log.csv` (decision `RESOLVE_6`) and `code/phase1/run_matrix.csv` (row `M1.8c`) record that
+  the YelpNYC working file equals the reference file plus 95 rows (25 labeled 1). The wording of these two
+  records was revised in the second revision to state only what the source files document.
 
 ## Reproduction
 
@@ -118,7 +127,32 @@ The revision command regenerates the eight-model budget table, including B3, and
 To rebuild `analysis/data/` from a complete run root:
 `ECR_RUN_ROOT=<run_root> python3 scripts/collect_metrics.py data`.
 
-### 4. Tests
+### 4. Y/N label-set sensitivity (Table 7; CPU, stdlib only)
+
+```bash
+cd yn_sensitivity
+python3 compare_yn.py --v13-report ../report_v13 --selftest        # v1.3 column check against amendment A4 §6
+python3 compare_yn.py --v13-report ../report_v13 --yn-report report_yn --yn-scope scope --out results
+python3 make_yn_tables.py results tables                           # -> tables/tab_yn_claims.tex, tab_yn_ap.tex
+```
+
+Both commands regenerate the shipped `results/` and `tables/` byte for byte; `make_yn_tables.py` asserts the
+zero graph-favoring counts and the 64/32 cell totals quoted in the manuscript. `report_yn/` comes from the
+pipeline of section 2 run on the four Y/N datasets with the configuration change in
+`code_revisions/9e88d4b_to_8ed43b3_yn_config.diff`. `scope/*/S0/run_registry.csv` keeps the registry columns
+that `compare_yn.py` reads.
+
+### 5. Panel diagnostics (needs the restricted inputs)
+
+```bash
+python3 analysis/panel_diagnostics/panel_diagnostics.py <run_root> <yn_key_dir> code/src analysis/panel_diagnostics
+```
+
+The script reads the S0 split manifests, the Y/N key files, and the per-seed `ranking_metrics.csv` files; it
+asserts that the provenance-only AP equals the test positive count over the business-page test count.
+The shipped CSVs are its outputs.
+
+### 6. Tests
 
 ```bash
 cd code && git init -q && git add -A && git commit -qm snapshot   # several tests record the source commit

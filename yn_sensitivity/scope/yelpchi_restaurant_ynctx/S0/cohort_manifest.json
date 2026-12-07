@@ -1,0 +1,49 @@
+{
+ "dataset_id": "yelpchi_restaurant_ynctx",
+ "split_id": "S0",
+ "split_seed": 20261001,
+ "checks": {
+  "disjoint": true,
+  "union_equals_cohort": true,
+  "context_in_no_partition": true,
+  "context_not_eligible": true
+ },
+ "counts": [
+  {
+   "split": "context",
+   "label_state": "unlabeled",
+   "n": 721452
+  },
+  {
+   "split": "test",
+   "label_state": "negative",
+   "n": 8808
+  },
+  {
+   "split": "test",
+   "label_state": "positive",
+   "n": 1246
+  },
+  {
+   "split": "train",
+   "label_state": "negative",
+   "n": 41101
+  },
+  {
+   "split": "train",
+   "label_state": "positive",
+   "n": 5810
+  },
+  {
+   "split": "validation",
+   "label_state": "negative",
+   "n": 8807
+  },
+  {
+   "split": "validation",
+   "label_state": "positive",
+   "n": 1245
+  }
+ ],
+ "membership_sha256": "ac05649d466732ff0e7fa27d0d03fd7cf6c1e232829f093fc24b26b72c66545e"
+}

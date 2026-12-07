@@ -1,0 +1,10 @@
+dataset,contrast,neg,pos,n
+yelpchi_hotel,G1-B6,5,0,5
+yelpchi_hotel,G2-B6,5,0,5
+yelpchi_hotel,graph_policy_premium,5,0,5
+yelpchi_restaurant,G1-B6,5,0,5
+yelpchi_restaurant,G2-B6,5,0,5
+yelpchi_restaurant,graph_policy_premium,5,0,5
+yelpnyc,G1-B6,5,0,5
+yelpnyc,G2-B6,5,0,5
+yelpnyc,graph_policy_premium,5,0,5

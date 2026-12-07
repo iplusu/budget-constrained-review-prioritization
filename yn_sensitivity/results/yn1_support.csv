@@ -1,0 +1,5 @@
+dataset_id,train_n,train_pos,validation_n,validation_pos,test_n,test_pos,context_n,prevalence,k_0.001,coarse_0.001,k_0.005,coarse_0.005,k_0.01,coarse_0.01,k_0.02,coarse_0.02,k_0.05,coarse_0.05,k_0.10,coarse_0.10,k_0.20,coarse_0.20
+yelpchi_hotel_ynctx,4099,545,877,116,881,118,682471,0.133,1,True,5,True,9,True,18,True,45,True,89,False,177,False
+yelpchi_restaurant_ynctx,46911,5810,10052,1245,10054,1246,721452,0.12386,11,True,51,False,101,False,202,False,503,False,1006,False,2011,False
+yelpchi_hotel_yn,4099,545,877,116,881,118,0,0.133,1,True,5,True,9,True,18,True,45,True,89,False,177,False
+yelpchi_restaurant_yn,46911,5810,10052,1245,10054,1246,0,0.12386,11,True,51,False,101,False,202,False,503,False,1006,False,2011,False
