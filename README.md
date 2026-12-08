@@ -67,7 +67,9 @@ The two `analysis_plan.json` files carry anonymized host labels in their `resour
 ## Data
 
 Raw review files are not redistributed. The pipeline reads them from `$ECR_DATA_ROOT` at the relative paths and
-SHA-256 values in `code/src/ecr/config.py` (`SOURCES`) and `code/phase1/data_manifest.csv`.
+SHA-256 values in `code/src/ecr/config.py` (`SOURCES`) and `plan_snapshots/data_manifest.json` (field
+`registered_sha256`). `code/phase1/data_manifest.csv` is the Phase 1 record kept as written; its `yelpnyc_canonical`
+row omits the byte count (91,227,082), so its SHA-256 and the following values sit one column to the right.
 
 - **YelpNYC** (Rayana and Akoglu, KDD 2015): obtain from https://shebuti.com/yelpnyc-dataset/. The pipeline uses a
   canonical file (`yelpnyc_canonical.csv.gz`, 359,052 rows, SHA-256 `06f20abe…6921e6f`) in which the working
