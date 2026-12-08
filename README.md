@@ -19,6 +19,7 @@ comparators for ranking suspicious reviews under fixed inspection budgets on thr
 | `analysis/scripts/make_tables.py` | Generates all manuscript tables (`analysis/tables/*.tex`, written at run time), figure data (`analysis/figdata/*.dat`), and `analysis/numbers.json`. |
 | `yn_sensitivity/` | YelpCHI Y/N label-set sensitivity (manuscript Table 7): amendment A4 (`AMENDMENT_A4_YN.md`), input builder (`build_yn_csv.py`) and input checksums (`inputs_manifest.json`), the `ecr report` outputs of the Y/N scope (`report_yn/`), support and B2 records (`scope/`), the frozen comparison script (`compare_yn.py`) and its outputs (`results/`), and the Table 7 generator (`make_yn_tables.py`, output `tables/`). Aggregated and de-identified files only. |
 | `analysis/panel_diagnostics/` | Training-free diagnostics added in the second revision: provenance-only AP/AUC on the YelpCHI S0 test sets, S0 train/test reviewer overlap, and per-seed S0 AP signs (`panel_diagnostics.py` and its CSV outputs). |
+| `analysis/nyc_95_rows/` | Check that locates the 95 YelpNYC rows absent from the reference file in the published release (`check_nyc_95.py`). |
 | `analysis/compute_revision_numbers.py` | Computes the numbers added in the revision (B3 budget means cross-checked against the table and figure, B2 diagnostics, fusion-weight and policy counts) into `analysis/revision_numbers.json`; asserts that every pre-existing figure value reproduces at five decimals. |
 
 ## Code revisions
@@ -80,8 +81,12 @@ SHA-256 values in `code/src/ecr/config.py` (`SOURCES`) and `code/phase1/data_man
   the key files stay with the restricted data, and `yn_sensitivity/inputs_manifest.json` records their checksums and
   flag-by-label counts.
 - `code/phase1/decision_log.csv` (decision `RESOLVE_6`) and `code/phase1/run_matrix.csv` (row `M1.8c`) record that
-  the YelpNYC working file equals the reference file plus 95 rows (25 labeled 1). The wording of these two
-  records was revised in the second revision to state only what the source files document.
+  the YelpNYC working file equals the reference file plus 95 rows (25 labeled 1). These 95 rows belong to the
+  published YelpNYC release (Rayana and Akoglu, KDD 2015): its `metadata` file has 359,052 rows (36,885 filtered),
+  matching the working file. The reference file is the join of the release's `metadata.csv` and `reviewContent.csv`,
+  and `reviewContent.csv` parses to 358,957 records, so the join omits 95 rows.
+  `analysis/nyc_95_rows/check_nyc_95.py <YelpNYC release dir>` reproduces these counts and the label, rating, and
+  reviewer composition recorded in `excess_95_analysis.json`. Both records were revised in the second revision.
 
 ## Reproduction
 
